@@ -2713,6 +2713,315 @@ button.habit-dot:disabled {
   font-size: 13px;
   color: #ffe4e6;
 }
+
+/* === V17: CLEANER REDESIGN, TAB EXCLAMATION BADGES, LIVE ONBOARDING === */
+.card {
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: linear-gradient(180deg, #171411, #110f0d 80%);
+  border: 1px solid #302820;
+  border-top: 2px solid color-mix(in srgb, var(--line-gold) 75%, transparent);
+}
+.cut { border-radius: 10px; }
+.cut-sm { border-radius: 7px; }
+.tab {
+  position: relative;
+  border-radius: 7px;
+  padding: 8px 13px;
+}
+.tab-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #fff;
+  font: 800 11px/17px 'Inter', sans-serif;
+  text-align: center;
+  box-shadow: 0 0 8px rgba(225, 29, 72, 0.7);
+  pointer-events: none;
+}
+.icon-btn { position: relative; border-radius: 7px; }
+.onb-card {
+  text-align: center;
+  padding: 20px 16px;
+  border-color: var(--cy);
+  background: radial-gradient(420px 180px at 50% 0%, rgba(223, 166, 85, 0.14), transparent 72%), linear-gradient(180deg, #1a1612, #110e0c);
+}
+.onb-ring {
+  --p: 0;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  margin: 14px auto;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--cy) calc(var(--p) * 1%), var(--line) 0);
+  box-shadow: 0 0 28px rgba(223, 166, 85, 0.32);
+}
+.onb-ring > div {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--card) 60%, var(--surface) 100%);
+  border: 1px solid var(--line-gold);
+  display: grid;
+  place-items: center;
+  align-content: center;
+}
+.onb-sim-banner {
+  margin: 12px auto;
+  max-width: 440px;
+  padding: 11px 13px;
+  background: color-mix(in srgb, var(--cy) 14%, var(--surface));
+  border: 1px solid var(--cy);
+  border-radius: 8px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-strong);
+}
+.onb-pulse-btn {
+  position: relative;
+  border-color: var(--cy) !important;
+  box-shadow: 0 0 0 0 rgba(223, 166, 85, 0.7);
+  animation: onbPulse 1.6s infinite;
+}
+@keyframes onbPulse {
+  0% { box-shadow: 0 0 0 0 rgba(223, 166, 85, 0.65); }
+  70% { box-shadow: 0 0 0 10px rgba(223, 166, 85, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(223, 166, 85, 0); }
+}
+.onb-toast {
+  margin-bottom: 10px;
+  padding: 10px 13px;
+  background: color-mix(in srgb, var(--cy) 16%, var(--card));
+  border: 1px solid var(--cy);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--ink-strong);
+}
+.tpl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+.ref-box {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.ref-box input {
+  flex: 1 1 200px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+/* === V18: SUBTABS, COSMETIC + PICKER, BEAUTIFUL CASE MODELS, LB GRID === */
+.subtabs-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.subtabs-2 .chip {
+  justify-content: center;
+  text-align: center;
+  padding: 9px 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.lb-cat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0 6px;
+}
+.lb-cat-row .chip {
+  justify-content: center;
+  text-align: center;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.lb-refresh-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.lb-refresh-btn {
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+}
+
+/* Profile inline cosmetics with + expand */
+.cos-inline-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.cos-inline-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.cos-chip {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--rc, var(--line-gold));
+  border-radius: 7px;
+  padding: 7px 11px;
+  font-size: 12.5px;
+  color: var(--ink-strong);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cos-chip.on {
+  border-color: var(--rc, var(--cy));
+  background: color-mix(in srgb, var(--rc, var(--cy)) 16%, var(--surface));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--rc, var(--cy)) 25%, transparent);
+}
+.cos-plus-btn {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1.5px dashed var(--line-gold);
+  background: var(--surface);
+  color: var(--cy);
+  font: 700 13px 'Inter', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cos-plus-btn:hover { border-color: var(--cy); }
+.cos-locked-tray {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 7px;
+  padding: 10px;
+  background: color-mix(in srgb, var(--surface) 75%, #000);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  animation: viewFadeIn 0.2s ease;
+}
+.cos-locked-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--rc, #666);
+  border-radius: 6px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0.78;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+}
+.cos-locked-item:hover { opacity: 1; border-color: var(--rc, var(--cy)); }
+.cos-lock-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Shop key progress banner */
+.shop-key-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(223, 166, 85, 0.12), var(--surface));
+  border: 1px solid var(--line-gold);
+  border-radius: 9px;
+  margin-bottom: 12px;
+}
+.shop-key-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.shop-key-prog {
+  height: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.shop-key-prog i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--cy), #f5d061);
+  transition: width 0.35s ease;
+}
+
+/* Beautiful Case Showcase Models */
+.case-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 10px 8px;
+  text-align: center;
+}
+.case-model-wrap {
+  position: relative;
+  width: 176px;
+  height: 134px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+}
+.case-model-glow {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cg, rgba(223, 166, 85, 0.35)) 0%, transparent 70%);
+  filter: blur(10px);
+  animation: caseFloatGlow 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+.case-model-svg {
+  position: relative;
+  z-index: 1;
+  width: 162px;
+  height: 124px;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.72));
+  animation: caseFloat 3.2s ease-in-out infinite;
+}
+@keyframes caseFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes caseFloatGlow {
+  0%, 100% { opacity: 0.65; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.case-drop-card {
+  margin-top: 12px;
+  padding: 13px 14px;
+  background: radial-gradient(240px 100px at 50% 0%, color-mix(in srgb, var(--rc, var(--cy)) 26%, transparent), var(--card));
+  border: 1.5px solid var(--rc, var(--cy));
+  border-radius: 9px;
+  text-align: center;
+  animation: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
 </style>
 </head>
 <body>
@@ -3027,7 +3336,8 @@ const DEF=()=>({
   streak:{cur:0,best:0,lastDate:'',frozenUsed:0},
   daily:{},
   hours:Array(24).fill(0),
-  quests:{dayKey:'',weekKey:'',claimed:{},miniDone:false},
+  quests:{dayKey:'',weekKey:'',claimed:{},miniDone:false,autoNotice:null},
+  claimedWeekPrizes:[],
   weeklyPlan:{weekKey:'',studyHrs:10,workouts:3,created:false,creationBonusPaid:false,completedPaid:false},
   gym:{
     groups:defaultGroups(),current:null,    sessions:[],
@@ -3098,7 +3408,7 @@ function normalizeState(rawObj){
   if(!Array.isArray(s.gym.draft.sets))s.gym.draft.sets=[];
   if(!Array.isArray(s.bodyMetrics))s.bodyMetrics=[];
   for(const k of ['rules','audio','run','sel'])s[k]={...b[k],...s[k]};
-  for(const k of ['activities','goals','habits','logStudy','logWork','logBank','cosmetics'])if(!Array.isArray(s[k]))s[k]=b[k];
+  for(const k of ['activities','goals','habits','logStudy','logWork','logBank','cosmetics','claimedWeekPrizes'])if(!Array.isArray(s[k]))s[k]=b[k];
   if(s.heatmapMode!=='habits')s.heatmapMode='activity';
   s.stats.keyMinutes??=Math.floor(s.stats.min||0)%90;
   s.stats.studyKeys??=0;
@@ -3590,6 +3900,36 @@ function syncCalendarState(){
   const today=toDayKey();
   const curWeek=toWeekKey();
   if(S.shop.day!==today){S.shop.day=today;S.shop.purchases={};}
+  if(S.quests.dayKey&&S.quests.dayKey!==today){
+    const prevKey=S.quests.dayKey;
+    const prevTd=S.daily[prevKey]||{min:0,wk:0,doors:0};
+    const prevQs=buildDailyQuestsForData(prevTd,Boolean(S.quests.miniDone));
+    let autoMoney=0,autoChests=0,autoKeys=0,autoNames=[];
+    for(const q of prevQs){
+      if(!S.quests.claimed[q.id]&&q.cur>=q.target){
+        S.quests.claimed[q.id]=true;
+        if(q.money>0){
+          const m=creditMoney(q.money,false);
+          autoMoney+=m;
+          addBankLog(`Авто-сбор квеста (${prevKey}): «${q.n}»`,m);
+        }
+        if(q.chests>0){S.stats.chests=(S.stats.chests||0)+q.chests;autoChests+=q.chests;}
+        if(q.keys>0){S.stats.keyBalance=(S.stats.keyBalance||0)+q.keys;autoKeys+=q.keys;}
+        autoNames.push(q.n);
+      }
+    }
+    if(prevQs.every(q=>q.cur>=q.target)&&!S.quests.claimed['d_all_bonus']){
+      S.quests.claimed['d_all_bonus']=true;
+      S.stats.keys=(S.stats.keys||0)+1;
+      S.stats.keyBalance=(S.stats.keyBalance||0)+1;
+      autoKeys+=1;
+      addBankLog(`Авто-сбор (${prevKey}): бонус за все ежедневные квесты (+1 🔑)`,0);
+      autoNames.push('Бонус за все ежедневные квесты (+1 🔑)');
+    }
+    if(autoNames.length){
+      S.quests.autoNotice={date:prevKey,money:autoMoney,chests:autoChests,keys:autoKeys,names:autoNames};
+    }
+  }
   if(S.quests.dayKey!==today){
     S.quests.dayKey=today;
     S.quests.miniDone=false;
@@ -3625,8 +3965,6 @@ function syncCalendarState(){
     }
   }
 }
-syncCalendarState();
-
 function recordDailyActivity(studyMin=0,workouts=0,doorsOpened=0,targetDayKey=null){
   syncCalendarState();
   const today=toDayKey();
@@ -3693,6 +4031,7 @@ const P={
   work:'<path d="M14.5 4.5l5 5-11 11-5-5zM3 21l3.5-3.5M16 3l5 5"/>',
   gym:'<path d="M6 5v14M18 5v14M3 8v8M21 8v8M6 12h12"/>',
   shop:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 13h18M12 8v13M8 8V6a4 4 0 0 1 8 0v2"/>',
+  cart:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>',
   chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   rest:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-9z"/>',
   exit:'<path d="M3 21h12M5 20V3h10v5M10 12h11m-4-4 4 4-4 4"/>',
@@ -3928,19 +4267,21 @@ const creditMoney=(amt,applyStreak=true)=>{
 /* COMPACT MOBILE HEADER, STREAK BUTTON NEXT TO NICK & COLLAPSIBLE PROFILE DRAWER */
 function renderHeader(){
   $('#brand-ic').innerHTML=icon('logo',20);
+  const isNewbie=!S.tourDone;
+  const hasRefPending=(refState.pendingRefKeys||0)>0;
+  const hasShopAlert=(S.stats.chests||0)>0;
   $('#top-actions').innerHTML=`
     <div class="top-grp-main">
-      <button class="icon-btn cut-sm bank-top-btn ${S.tab==='bank'?'on':''}" data-a="tab" data-v="bank" aria-label="Банк" title="Банк">${icon('coin',15)} <b class="bank-lbl">Банк</b></button>
+      ${isNewbie?'':`<button class="icon-btn cut-sm bank-top-btn ${S.tab==='bank'?'on':''}" data-a="tab" data-v="bank" aria-label="Банк" title="Банк">${icon('coin',15)} <b class="bank-lbl">Банк</b></button>
       <button class="res-pill cut-sm" data-a="showModal" data-v="keys" aria-label="Прогресс ключей" title="До следующего ключа">
         ${icon('key',13)} <b>${S.stats.keyBalance||0}</b>
         ${(S.stats.chests||0)>0?` • 📦<b>${S.stats.chests}</b>`:''}
       </button>
+      <button class="icon-btn cut-sm ${S.tab==='shop'?'on':''}" data-a="tab" data-v="shop" aria-label="Магазин" title="Магазин">${icon('cart',16)}${hasShopAlert?'<span class="tab-badge">!</span>':''}</button>`}
       <button class="icon-btn cut-sm ${S.tab==='profile'?'on':''}" data-a="tab" data-v="profile" title="Профиль">${icon('user',15)} <span>Профиль</span></button>
     </div>
     <div class="top-grp-sys">
-      <button id="sync-btn" class="icon-btn cut-sm sync-btn ${syncBadgeInfo().cls}" data-a="showModal" data-v="sync" title="${esc(syncBadgeInfo().title)}" aria-label="${esc(syncBadgeInfo().title)}">${syncBadgeInfo().ic}</button>
-      <button class="icon-btn cut-sm ${S.tab==='settings'?'on':''}" data-a="tab" data-v="settings" title="Настройки и шансы">${icon('gear',15)}</button>
-      <button class="icon-btn cut-sm" data-a="showModal" data-v="audio" title="Громкость" aria-label="Микшер громкости">${icon(S.mute?'mute':'snd',15)}</button>
+      <button class="icon-btn cut-sm ${S.tab==='settings'?'on':''}" data-a="tab" data-v="settings" title="Настройки">${icon('gear',15)}${hasRefPending||syncError?'<span class="tab-badge">!</span>':''}</button>
     </div>
   `;
 
@@ -4007,20 +4348,24 @@ function renderHeader(){
     </div>
   `;
 
-  const T=[
+  const T=isNewbie?[
+    ['study','Учёба','study'],
+    ['work','Спорт','work'],
+    ['rating','Рейтинг','trophy']
+  ]:[
     ['home','Старт','home'],
     ['study','Учёба','study'],
     ['work','Спорт','work'],
-    ['gym','Журнал весов','gym'],
     ['goals','Цели','book'],
     ['habits','Привычки','check'],
-    ['shop','Магазин','shop'],
     ['progress','Прогресс','chart'],
-    ['ach','Достижения','trophy'],
     ['history','История','chart'],
     ['rating','Рейтинг','trophy']
   ];
-  $('#tabs').innerHTML=T.map(([k,v,ic])=>`<button class="tab cut-sm ${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${icon(ic,15)} ${v}</button>`).join('');
+  const badges={
+    home:hasClaimableQuests()
+  };
+  $('#tabs').innerHTML=T.map(([k,v,ic])=>`<button class="tab cut-sm ${S.tab===k?'on':''}" data-a="tab" data-v="${k}">${icon(ic,15)} ${v}${badges[k]?'<span class="tab-badge">!</span>':''}</button>`).join('');
 
   const tabsEl=$('#tabs'), activeTab=tabsEl?.querySelector('.tab.on');
   if(tabsEl&&activeTab){
@@ -4313,64 +4658,49 @@ function drawHeroArt(){
 /* ==========================================================================
    DAILY & WEEKLY QUESTS HELPER
    ========================================================================== */
+function buildDailyQuestsForData(td,miniDone){
+  const rs=S.cfg.rs,rw=S.cfg.rw;
+  return [
+    {
+      id:'d_1h',period:'Сегодня',n:'Час знаний: 1 час учёбы',d:'60 минут учёбы за сегодня',
+      cur:td.min||0,target:60,u:'мин',money:Math.round(rs*.15)*2,chests:0,keys:0
+    },
+    {
+      id:'d_mini',period:'Сегодня',n:'Внезапная разминка',d:'Быстрая разминка или тренировка',
+      cur:((td.wk||0)>0||miniDone)?1:0,target:1,u:'вып.',money:Math.round(rw*.08)*2,chests:0,keys:0,
+      quickBtn:!miniDone&&(td.wk||0)===0
+    },
+    {
+      id:'d_combo',period:'Сегодня',n:'Комбо: 2 ч учёбы + 1 трен.',d:`Учёба: ${td.min||0}/120м • Спорт: ${td.wk||0}/1`,
+      cur:Math.min(120,td.min||0)+((td.wk||0)>=1?60:0),target:180,u:'очк.',money:Math.round((rs*2+rw)*.12)*2,chests:1,keys:0
+    },
+    {
+      id:'d_doors',period:'Сегодня',n:'Искатель: 3 двери лабиринта',d:'Пройти 3 комнаты в лабиринте за сегодня',
+      cur:td.doors||0,target:3,u:'комн.',money:Math.round(rs*.08)*2,chests:0,keys:1
+    }
+  ].map(q=>({...q,rewTxt:[fmt(q.money),q.chests?'📦 '+q.chests:'',q.keys?'🔑 '+q.keys:''].filter(Boolean).join(' + ')}));
+}
 function getQuestsList(){
   syncCalendarState();
   const today=toDayKey();
   const td=S.daily[today]||{min:0,wk:0,doors:0};
   const wp=getWeekProgress(S.quests.weekKey);
-
   const rs=S.cfg.rs,rw=S.cfg.rw;
-  return [
+  const dailyQs=buildDailyQuestsForData(td,Boolean(S.quests.miniDone));
+  const weeklyQs=[
     {
-      id:'d_1h',
-      period:'Сегодня',
-      n:'Час знаний: 1 час учёбы',
-      d:'60 минут учёбы за сегодня',
-      cur:td.min,target:60,u:'мин',
-      money:Math.round(rs*.15),chests:0,keys:0
+      id:'w_combo',period:'Неделя',n:'Поход недели: 10 ч + 3 трен.',d:`Учёба: ${hm(wp.min)}/10ч • Спорт: ${wp.wk}/3`,
+      cur:Math.min(600,wp.min)+Math.min(3,wp.wk)*100,target:900,u:'очк.',money:Math.round((rs*10+rw*3)*.15)*2,chests:2,keys:1
     },
     {
-      id:'d_mini',
-      period:'Сегодня',
-      n:'Внезапная разминка',
-      d:'Быстрая разминка или тренировка',
-      cur:(td.wk>0||S.quests.miniDone)?1:0,target:1,u:'вып.',
-      money:Math.round(rw*.08),chests:0,keys:0,
-      quickBtn:!S.quests.miniDone&&td.wk===0
-    },
-    {
-      id:'d_combo',
-      period:'Сегодня',
-      n:'Комбо: 2 ч учёбы + 1 трен.',
-      d:`Учёба: ${td.min}/120м • Спорт: ${td.wk}/1`,
-      cur:Math.min(120,td.min)+(td.wk>=1?60:0),target:180,u:'очк.',
-      money:Math.round((rs*2+rw)*.12),chests:1,keys:0
-    },
-    {
-      id:'d_doors',
-      period:'Сегодня',
-      n:'Искатель: 3 двери лабиринта',
-      d:'Пройти 3 комнаты в лабиринте за сегодня',
-      cur:td.doors||0,target:3,u:'комн.',
-      money:Math.round(rs*.08),chests:0,keys:1
-    },
-    {
-      id:'w_combo',
-      period:'Неделя',
-      n:'Поход недели: 10 ч + 3 трен.',
-      d:`Учёба: ${hm(wp.min)}/10ч • Спорт: ${wp.wk}/3`,
-      cur:Math.min(600,wp.min)+Math.min(3,wp.wk)*100,target:900,u:'очк.',
-      money:Math.round((rs*10+rw*3)*.15),chests:2,keys:1
-    },
-    {
-      id:'w_days',
-      period:'Неделя',
-      n:'Пламя: 5 активных дней',
-      d:'Заниматься минимум 5 дней за неделю',
-      cur:wp.days,target:5,u:'дн.',
-      money:Math.round((rs+rw)*.25),chests:1,keys:0
+      id:'w_days',period:'Неделя',n:'Пламя: 5 активных дней',d:'Заниматься минимум 5 дней за неделю',
+      cur:wp.days,target:5,u:'дн.',money:Math.round((rs+rw)*.25)*2,chests:1,keys:0
     }
-  ].map(q=>({...q,money:q.money*2})).map(q=>({...q,rewTxt:[fmt(q.money),q.chests?'📦 '+q.chests:'',q.keys?'🔑 '+q.keys:''].filter(Boolean).join(' + ')}));
+  ].map(q=>({...q,rewTxt:[fmt(q.money),q.chests?'📦 '+q.chests:'',q.keys?'🔑 '+q.keys:''].filter(Boolean).join(' + ')}));
+  return [...dailyQs,...weeklyQs];
+}
+function hasClaimableQuests(){
+  return getQuestsList().some(q=>q.cur>=q.target&&!S.quests.claimed[q.id]);
 }
 
 /* 1. CLEAN, UNCLUTTERED HOME / START SCREEN */
@@ -4408,7 +4738,7 @@ function homeView(){
       <div class="hub-card cut-sm" style="--c:var(--ye)" data-a="tab" data-v="shop">
         <div>
           <h3>${icon('shop',17)} Магазин</h3>
-          <p>Рулетка кейсов CS2 и Лавка Хранителя</p>
+          <p>Кейсы, косметика и Лавка Хранителя</p>
         </div>
         <div class="hub-stat">🔑 ${S.stats.keyBalance||0} кл. • 📦 ${S.stats.chests||0} сунд.</div>
       </div>
@@ -4463,7 +4793,45 @@ function homeView(){
 }
 
 /* 2. STUDY LABYRINTH WITH ALL 7 TACTICAL ITEMS */
+let onbDemo={running:false,done:false,leftSec:900,timer:null,toast:''};
 function studyView(){
+  if(!S.tourDone){
+    if(onbDemo.running){
+      const pct=Math.max(0,Math.min(100,((900-onbDemo.leftSec)/900)*100));
+      const m=String(Math.floor(onbDemo.leftSec/60)).padStart(2,'0');
+      const sec=String(onbDemo.leftSec%60).padStart(2,'0');
+      return `<section class="card cut onb-card">
+        <h2>Первый учебный блок</h2>
+        <div class="onb-ring" id="onb-ring" style="--p:${pct}">
+          <div><div class="big" id="onb-tm">${m}:${sec}</div><div class="mut" style="font-size:12px">идёт время</div></div>
+        </div>
+      </section>`;
+    }
+    if(onbDemo.done){
+      return `<section class="card cut onb-card">
+        <div style="color:var(--cy);margin-bottom:6px">${icon('trophy',56)}</div>
+        <h2 style="color:var(--cy)">Первый блок завершён!</h2>
+        <div class="onb-sim-banner">
+          <b>⚡ Это был ускоренный тестовый режим</b><br>
+          Обычно учебный блок занимает <b>15 реальных минут</b> — это была быстрая симуляция, чтобы ты сразу увидел, как работает таймер и рейтинг.
+        </div>
+        <div class="row" style="justify-content:center">
+          <button class="btn cy onb-pulse-btn" data-a="finishOnbToRating">🏆 Найти себя в рейтинге</button>
+        </div>
+      </section>`;
+    }
+    return `${onbDemo.toast?`<div class="onb-toast">${esc(onbDemo.toast)}</div>`:''}
+    <section class="card cut onb-card">
+      <h2>Попробуй первый блок — 15 минут</h2>
+      <p class="mut" style="max-width:420px;margin:6px auto 14px">Запусти таймер, пройди первый учебный блок и посмотри своё место в рейтинге. Или отметь пробную тренировку во вкладке «Спорт».</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn cy onb-pulse-btn" data-a="startOnbStudy">▶ Запустить 15 мин</button>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:14px">
+        <button class="btn gh" data-a="skipOnb">Пропустить обучение и открыть все вкладки</button>
+      </div>
+    </section>`;
+  }
   const r=S.run.study;
   if(!r){
     const opts=[60,120,180,240],t=S.sel.study;
@@ -4676,7 +5044,29 @@ function studyView(){
 }
 
 /* 3. WORKOUTS & BODY WEIGHT TRACKER (REST TIMER REMOVED AS REQUESTED) */
+let workSubTab='log';
 function workView(){
+  if(!S.tourDone){
+    return `${onbDemo.toast?`<div class="onb-toast">${esc(onbDemo.toast)}</div>`:''}
+    <section class="card cut onb-card" style="border-color:var(--gr)">
+      <h2>Первая тренировка в 1 клик</h2>
+      <p class="mut" style="max-width:420px;margin:6px auto 14px">Нажми на кнопку ниже, чтобы попробовать отметить тренировку без заполнения весов и подходов.</p>
+      <div class="row" style="justify-content:center">
+        ${onbDemo.done?`<button class="btn cy onb-pulse-btn" data-a="finishOnbToRating">🏆 Найти себя в рейтинге</button>`:
+          `<button class="btn gr onb-pulse-btn" data-a="startOnbWork">+ Отметить пробную тренировку</button>`}
+      </div>
+      ${onbDemo.done?`<div class="onb-sim-banner" style="border-color:var(--gr)"><b>✓ Пробная тренировка засчитана!</b> Теперь нажми «Найти себя в рейтинге», чтобы открыть все вкладки и функции.</div>`:''}
+      <div class="row" style="justify-content:center;margin-top:14px">
+        <button class="btn gh" data-a="skipOnb">Пропустить обучение</button>
+      </div>
+    </section>`;
+  }
+  const subTabsHtml=`<div class="subtabs-2">
+    <button type="button" class="chip cut-sm ${workSubTab==='log'?'on':''}" data-a="setWorkSubTab" data-v="log">${icon('work',15)} Тренировка</button>
+    <button type="button" class="chip cut-sm ${workSubTab==='gym'?'on':''}" data-a="setWorkSubTab" data-v="gym">${icon('gym',15)} Журнал весов (${S.logWork.length})</button>
+  </div>`;
+  if(workSubTab==='gym')return subTabsHtml+gymView();
+
   const customKeys=Object.keys(S.stats.customActs||{});
   const metrics=S.bodyMetrics||[];
   const lastW=metrics.length?metrics[metrics.length-1].w:null;
@@ -4685,7 +5075,7 @@ function workView(){
   if(!allowedDays.some(d=>d.k===selectedWorkDate))selectedWorkDate=allowedDays[0].k;
   const activeDayObj=allowedDays.find(d=>d.k===selectedWorkDate)||allowedDays[0];
 
-  return `<section class="card cut" style="border-color:var(--gr)">
+  return `${subTabsHtml}<section class="card cut" style="border-color:var(--gr)">
     <h2>Записать тренировку</h2><p class="mut">Выбери дату и вид завершённой тренировки. Награда начислится сразу, а детали можно заполнить в журнале.</p>
     <div class="backdate-bar">
       <small>📅 Дата тренировки (можно отметить за последние 2 дня текущей недели${allowedDays.length===1?' • в понедельник прошлые дни закрыты':''}):</small>
@@ -4695,7 +5085,7 @@ function workView(){
     </div>
     <div class="pick-list">${S.activities.map(a=>`<button class="pick" data-a="recordWorkout" data-v="${esc(a.id)}"><strong>${esc(a.n)}</strong><span>${fmt(a.id==='yoga'?200:S.cfg.rw*getStreakMult())} ›</span></button>`).join('')}</div>
     ${editList('sport',S.activities.map(a=>a.n))}
-    <button class="btn gh" data-a="tab" data-v="gym">Открыть журнал тренировок</button></section>
+    <button class="btn gh" data-a="setWorkSubTab" data-v="gym">Открыть журнал весов</button></section>
     <details class="card cut"><summary>Замеры веса и параметров тела</summary>
     <div class="row">
       <label class="mut">Вес тела (кг): <input type="number" step="0.1" id="bm-weight" placeholder="75.5" value="${lastW||''}"></label>
@@ -4814,7 +5204,7 @@ function gymView(){
     if(!old||s.w>old.maxW||s.w===old.maxW&&s.r>old.reps)records.set(s.ex,{maxW:s.w,reps:s.r,date:toDayKey(entry.t)});
   }
   const legacy=S.gym.sessions||[],draft=S.gym.draft;
-  return `<section class="card cut"><div class="hud"><h2>Журнал тренировок</h2><button class="btn cy" data-a="tab" data-v="work">Записать тренировку</button></div>
+  return `<section class="card cut"><div class="hud"><h2>Журнал весов</h2><button class="btn cy" data-a="setWorkSubTab" data-v="log">Записать тренировку</button></div>
     ${S.logWork.length?`<div class="pick-list">${S.logWork.slice(0,historyLimit).map(w=>`<button class="pick" data-a="openGymForWorkout" data-v="${esc(w.id)}"><div>${esc(w.txt)}<small>${new Date(w.t).toLocaleDateString('ru-RU')} · ${esc(workoutSummary(w))}</small></div><span>›</span></button>`).join('')}</div>
     ${S.logWork.length>historyLimit?'<button class="btn gh" data-a="moreHistory">Показать ещё</button>':''}`:'<p class="mut">Тренировки появятся здесь после записи в разделе «Спорт».</p>'}</section>
     ${draft.sets.length?`<section class="card cut"><h3>Сохранённый черновик</h3><p>${draft.sets.map(s=>esc(s.ex)+' · '+s.w+' кг × '+s.r).join(', ')}</p><button class="btn cy" data-a="saveGymSession">Сохранить в журнал</button></section>`:''}
@@ -4838,37 +5228,137 @@ function updateDetail(input,commit=true){
 }
 
 /* 5. SHOP & CS2 CASE ROULETTE VIEW (WITH GUARDIAN SHOP ITEM ICONS) */
+let shopSpinUI={weaponOpen:false,cosOpen:false,weaponDrop:null,cosDrop:null};
+function buildMixedCosmeticStrip(len=45){
+  const pool=[];
+  while(pool.length<len){
+    const batch=COSMETICS.slice();
+    for(let i=batch.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [batch[i],batch[j]]=[batch[j],batch[i]];
+    }
+    for(const item of batch){
+      if(pool.length>=len)break;
+      if(pool.length>0&&pool[pool.length-1].r===item.r){
+        const alt=batch.find(x=>x.r!==pool[pool.length-1].r&&x.id!==item.id);
+        pool.push(alt||item);
+      }else{
+        pool.push(item);
+      }
+    }
+  }
+  return pool.slice(0,len);
+}
+function buildMixedShopStrip(len=45){
+  const pool=[];
+  while(pool.length<len){
+    const batch=SHOP_ITEMS.slice();
+    for(let i=batch.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [batch[i],batch[j]]=[batch[j],batch[i]];
+    }
+    for(const item of batch){
+      if(pool.length>=len)break;
+      pool.push(item);
+    }
+  }
+  return pool.slice(0,len);
+}
+const WEAPON_CASE_SVG=`<svg class="case-model-svg" viewBox="0 0 180 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="wcBody" x1="20" y1="45" x2="160" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#33281f"/><stop offset="55%" stop-color="#1c1612"/><stop offset="100%" stop-color="#0f0c0a"/>
+    </linearGradient>
+    <linearGradient id="wcLid" x1="20" y1="16" x2="160" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4d3b2b"/><stop offset="100%" stop-color="#221a14"/>
+    </linearGradient>
+    <linearGradient id="wcGold" x1="0" y1="0" x2="180" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5d061"/><stop offset="50%" stop-color="#c48a35"/><stop offset="100%" stop-color="#8a5a18"/>
+    </linearGradient>
+    <radialGradient id="wcEmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff0b8"/><stop offset="45%" stop-color="#ff6b1a"/><stop offset="100%" stop-color="#8f1d14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="90" cy="118" rx="68" ry="8" fill="#000" fill-opacity="0.55"/>
+  <path d="M24 52 H156 L150 112 C149 116 146 118 142 118 H38 C34 118 31 116 30 112 Z" fill="url(#wcBody)" stroke="url(#wcGold)" stroke-width="2.5"/>
+  <path d="M18 46 L30 22 C32 18 36 16 40 16 H140 C144 16 148 18 150 22 L162 46 C163 49 161 53 157 53 H23 C19 53 17 49 18 46 Z" fill="url(#wcLid)" stroke="url(#wcGold)" stroke-width="2.5"/>
+  <path d="M52 16 V118 M128 16 V118" stroke="url(#wcGold)" stroke-width="5" stroke-opacity="0.85"/>
+  <path d="M20 52 H160" stroke="#f5d061" stroke-width="2.2"/>
+  <rect x="76" y="42" width="28" height="26" rx="5" fill="#18120e" stroke="url(#wcGold)" stroke-width="2.5"/>
+  <circle cx="90" cy="55" r="9" fill="url(#wcEmber)"/>
+  <circle cx="90" cy="55" r="3.2" fill="#fff5cc"/>
+  <circle cx="38" cy="34" r="2.2" fill="#f5d061"/><circle cx="142" cy="34" r="2.2" fill="#f5d061"/>
+  <circle cx="38" cy="102" r="2.2" fill="#f5d061"/><circle cx="142" cy="102" r="2.2" fill="#f5d061"/>
+</svg>`;
+
+const COS_CASE_SVG=`<svg class="case-model-svg" viewBox="0 0 180 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="ccBody" x1="20" y1="45" x2="160" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2b1b3d"/><stop offset="55%" stop-color="#170f24"/><stop offset="100%" stop-color="#0b0712"/>
+    </linearGradient>
+    <linearGradient id="ccLid" x1="20" y1="14" x2="160" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#48286b"/><stop offset="100%" stop-color="#201233"/>
+    </linearGradient>
+    <linearGradient id="ccTrim" x1="0" y1="0" x2="180" y2="130" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e9b8ff"/><stop offset="45%" stop-color="#a855f7"/><stop offset="100%" stop-color="#f5c542"/>
+    </linearGradient>
+    <radialGradient id="ccGem" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#c084fc"/><stop offset="100%" stop-color="#6b21a8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="90" cy="118" rx="68" ry="8" fill="#000" fill-opacity="0.6"/>
+  <path d="M24 52 H156 L150 112 C149 116 146 118 142 118 H38 C34 118 31 116 30 112 Z" fill="url(#ccBody)" stroke="url(#ccTrim)" stroke-width="2.5"/>
+  <path d="M18 46 L32 20 C34 16 38 14 42 14 H138 C142 14 146 16 148 20 L162 46 C163 49 161 53 157 53 H23 C19 53 17 49 18 46 Z" fill="url(#ccLid)" stroke="url(#ccTrim)" stroke-width="2.5"/>
+  <path d="M56 14 V118 M124 14 V118" stroke="url(#ccTrim)" stroke-width="4.5" stroke-opacity="0.85"/>
+  <polygon points="90,34 104,54 90,74 76,54" fill="#180d26" stroke="#f5d061" stroke-width="2.2"/>
+  <circle cx="90" cy="54" r="11" fill="url(#ccGem)"/>
+  <polygon points="90,45 96,54 90,63 84,54" fill="#f3e8ff"/>
+  <path d="M36 74 L44 82 L36 90 M144 74 L136 82 L144 90" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/>
+</svg>`;
+
 function shopView(){
   syncCalendarState();
-  const stripItems=Array.from({length:45},(_,idx)=>SHOP_ITEMS[idx%SHOP_ITEMS.length]);
+  const keyMin=S.stats.keyMinutes||0;
+  const keyPct=Math.min(100,Math.round((keyMin/90)*100));
+  const wDrop=shopSpinUI.weaponDrop;
+  const cDrop=shopSpinUI.cosDrop;
 
-  return `<section class="card cut" style="border-color:var(--ye)">
+  return `<div class="shop-key-bar">
+    <div class="shop-key-top">
+      <span>🔑 В наличии: <b style="color:var(--cy)">${S.stats.keyBalance||0}</b>${(S.stats.chests||0)>0?` • 📦 Сундуков: <b style="color:var(--gr)">${S.stats.chests}</b>`:''}</span>
+      <span>До следующего ключа: <b style="color:var(--cy)">${hm(90-keyMin)}</b> <span class="mut">(${keyMin}/90 м)</span></span>
+    </div>
+    <div class="shop-key-prog"><i style="width:${keyPct}%"></i></div>
+  </div>
+
+  <section class="card cut" style="border-color:var(--ye)">
     <div class="hud">
       <div>
-        <h2>📦 Оружейный Кейс Дисциплины (Рулетка CS2)</h2>
-        <p class="mut">Открой кейс за <b>1 Ключ</b> (или используй бесплатный Сундук из квестов) и выбей тактический предмет!</p>
-      </div>
-      <div>
-        <span class="mut" style="font-size:12px">Баланс:</span>
-        <b style="color:var(--cy);font-size:20px">🔑 ${S.stats.keyBalance||0} • 📦 ${S.stats.chests||0}</b>
+        <h2>📦 Оружейный Кейс Дисциплины</h2>
+        <p class="mut">Открой кейс за <b>1 Ключ</b> или используй бесплатный Сундук и получи тактический предмет для лабиринта.</p>
       </div>
     </div>
 
     <div class="case-box cut-sm">
-      <div class="roulette-viewport">
-        <div class="roulette-marker"></div>
-        <div class="roulette-track" id="roulette-track">
-          ${stripItems.map(it=>`<div class="r-card cut-sm" style="--rc:${it.col}">
-            <div style="color:${it.col}">${icon(it.ic,24)}</div>
-            <b>${it.n}</b>
-          </div>`).join('')}
+      <div id="weapon-case-stage" class="case-stage" ${shopSpinUI.weaponOpen?'hidden':''}>
+        <div class="case-model-wrap">
+          <div class="case-model-glow" style="--cg:rgba(235, 164, 61, 0.38)"></div>
+          ${WEAPON_CASE_SVG}
         </div>
       </div>
-      <div class="row" style="justify-content:center;margin-top:10px">
-        ${(S.stats.chests||0)>0?`<button class="btn gr" data-a="spinCase" data-free="1">📦 Открыть бесплатный Сундук (${S.stats.chests})</button>`:''}
-        <button class="btn ye" data-a="spinCase" ${(S.stats.keyBalance||0)<1?'disabled':''}>🔑 Крутить Кейс за 1 Ключ</button>
+      <div id="weapon-roulette-wrap" class="roulette-viewport" ${shopSpinUI.weaponOpen?'':'hidden'}>
+        <div class="roulette-marker"></div>
+        <div class="roulette-track" id="roulette-track"></div>
       </div>
-      ${S.shop.lastWon?`<p class="center" style="margin-top:10px;color:var(--cy);font-weight:700">🎉 Последний дроп из кейса: «${S.shop.lastWon}»!</p>`:''}
+      <div class="row" style="justify-content:center;margin-top:10px">
+        ${(S.stats.chests||0)>0?`<button class="btn gr" data-a="spinCase" data-free="1" ${caseSpinning?'disabled':''}>📦 Открыть бесплатный Сундук (${S.stats.chests})</button>`:''}
+        <button class="btn ye" data-a="spinCase" ${caseSpinning||(S.stats.keyBalance||0)<1?'disabled':''}>🔑 Крутить Кейс (1 🔑)</button>
+      </div>
+      ${wDrop?`<div class="case-drop-card" style="--rc:${wDrop.col}">
+        <div style="color:${wDrop.col};margin-bottom:4px">${icon(wDrop.ic,30)}</div>
+        <div style="font-size:11px;text-transform:uppercase;color:var(--mut);font-weight:700">Выпал предмет</div>
+        <b style="font-size:17px;color:${wDrop.col}">${esc(wDrop.n)}</b>
+      </div>`:''}
     </div>
   </section>
 
@@ -4881,23 +5371,25 @@ function shopView(){
       <button class="btn gh" style="padding:6px 10px;font-size:12px" data-a="showModal" data-v="cosOdds">🎲 Шансы</button>
     </div>
     <div class="case-box cut-sm" style="border-color:var(--vi)">
-      <div class="roulette-viewport">
-        <div class="roulette-marker"></div>
-        <div class="roulette-track" id="cos-roulette-track">
-          ${Array.from({length:45},(_,idx)=>COSMETICS[idx%COSMETICS.length]).map(it=>{
-            const rar=COS_RARITIES[it.r];
-            return `<div class="r-card cut-sm" style="--rc:${rar.col}">
-              <span class="rar-pill" style="--rc:${rar.col};font-size:9px;margin-bottom:4px">${rar.n}</span>
-              <b style="color:${rar.col}">${it.ic?it.ic+' ':''}${it.n}</b>
-            </div>`;
-          }).join('')}
+      <div id="cos-case-stage" class="case-stage" ${shopSpinUI.cosOpen?'hidden':''}>
+        <div class="case-model-wrap">
+          <div class="case-model-glow" style="--cg:rgba(168, 85, 247, 0.42)"></div>
+          ${COS_CASE_SVG}
         </div>
       </div>
-      <div class="row" style="justify-content:center;margin-top:10px">
-        <button class="btn vi" data-a="spinCosmeticCase" ${(S.stats.keyBalance||0)<3?'disabled':''}>✨ Крутить Косметический кейс (3 🔑)</button>
-        <button class="btn gh" data-a="tab" data-v="profile">Коллекция (${(S.cosmetics||[]).length}/${COSMETICS.length})</button>
+      <div id="cos-roulette-wrap" class="roulette-viewport" ${shopSpinUI.cosOpen?'':'hidden'}>
+        <div class="roulette-marker"></div>
+        <div class="roulette-track" id="cos-roulette-track"></div>
       </div>
-      ${S.shop.lastCosWon?`<p class="center" style="margin-top:10px;color:var(--cy);font-weight:700">${esc(S.shop.lastCosWon)}</p>`:''}
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <button class="btn vi" data-a="spinCosmeticCase" ${cosSpinning||(S.stats.keyBalance||0)<3?'disabled':''}>✨ Крутить Косметический кейс (3 🔑)</button>
+        <button class="btn gh" data-a="tab" data-v="profile">В профиль (${(S.cosmetics||[]).length}/${COSMETICS.length})</button>
+      </div>
+      ${cDrop?`<div class="case-drop-card" style="--rc:${cDrop.col}">
+        <span class="rar-pill" style="--rc:${cDrop.col};margin-bottom:5px">${esc(cDrop.rar)}</span>
+        <div style="font-size:17px;font-weight:700;color:${cDrop.col}">${cDrop.ic?cDrop.ic+' ':''}${esc(cDrop.n)}</div>
+        <small class="mut" style="display:block;margin-top:4px">${cDrop.isDup?'Дубликат — возвращено +1 🔑!':'Добавлено в доступные варианты в Профиле!'}</small>
+      </div>`:''}
     </div>
   </section>
 
@@ -4955,7 +5447,6 @@ function shopView(){
     </div>
   </section>`;
 }
-
 /* 6. PROGRESS, FULL-SCREEN GITHUB HEATMAP, WEEKLY CHART, BEST TIME OF DAY & BACKUP */
 function isHabitScheduled(h,dayStr){
   const dt=new Date(dayStr+'T00:00:00');
@@ -5113,6 +5604,43 @@ function achView(){
 }
 
 /* 8. PROFILE, CUSTOMIZATION & 20+20 CAREER LADDER */
+let cosExpand={nick:false,frame:false,badge:false};
+function renderCosmeticSlotInline(slot,label,field){
+  const all=COSMETICS.filter(c=>c.slot===slot);
+  const ownedSet=new Set(S.cosmetics||[]);
+  const unlocked=all.filter(c=>ownedSet.has(c.id));
+  const locked=all.filter(c=>!ownedSet.has(c.id));
+  const curVal=S.profile[field]||'';
+  const expanded=Boolean(cosExpand[slot]);
+
+  return `<div class="cos-inline-group">
+    <span class="mut" style="font-size:13px;font-weight:600">${label}</span>
+    <div class="cos-inline-row">
+      <button type="button" class="cos-chip ${!curVal?'on':''}" style="--rc:var(--line-gold)" data-a="equipCosmetic" data-slot="${slot}" data-v="">Стандарт</button>
+      ${slot==='nick'&&curVal==='rainbow_skull'?`<button type="button" class="cos-chip on" style="--rc:#f5d061" data-a="equipCosmetic" data-slot="nick" data-v="rainbow_skull"><span class="nick-skull-ic">${icon('skull',13)}</span><span class="nick-rainbow">Радужный</span></button>`:''}
+      ${unlocked.map(c=>{
+        const rar=COS_RARITIES[c.r];
+        return `<button type="button" class="cos-chip ${curVal===c.id?'on':''}" style="--rc:${rar.col}" data-a="equipCosmetic" data-slot="${slot}" data-v="${c.id}">
+          ${c.slot==='nick'?`<span class="nick-${c.id}">${esc(c.n)}</span>`:c.ic?`${c.ic} ${esc(c.n)}`:esc(c.n)}
+        </button>`;
+      }).join('')}
+      ${locked.length?`<button type="button" class="cos-plus-btn" data-a="toggleCosExpand" data-v="${slot}" title="Показать закрытые варианты из кейса">${expanded?'− Скрыть':'+ Из кейса ('+locked.length+')'}</button>`:''}
+    </div>
+    ${expanded&&locked.length?`<div class="cos-locked-tray">
+      ${locked.map(c=>{
+        const rar=COS_RARITIES[c.r];
+        return `<button type="button" class="cos-locked-item" style="--rc:${rar.col}" data-a="tab" data-v="shop" title="Выпадает из Косметического кейса в Магазине">
+          <div class="cos-lock-top">
+            <span class="rar-pill" style="--rc:${rar.col};font-size:9px">${rar.n}</span>
+            <span style="font-size:13px">🔒</span>
+          </div>
+          <b style="font-size:12.5px">${c.slot==='nick'?`<span class="nick-${c.id}">${esc(c.n)}</span>`:c.ic?`${c.ic} ${esc(c.n)}`:esc(c.n)}</b>
+          <small class="mut" style="font-size:10.5px">Выбить в Магазине →</small>
+        </button>`;
+      }).join('')}
+    </div>`:''}
+  </div>`;
+}
 function profileView(){
   const sr=getStudyRank(),wr=getSportRank();
   const avas=['bolt','crown','skull','shield','star','flame','trophy','key','study','work','gem','compass'];
@@ -5120,7 +5648,7 @@ function profileView(){
   const hrs=(S.stats.min/60).toFixed(1);
 
   return `<section class="card cut" style="border-color:${S.profile.accent}">
-    <h2>Профиль</h2>
+    <h2>Профиль и кастомизация</h2>
     <div class="prof-custom-preview" style="--accent:${S.profile.accent}">
       <div class="ava ${S.profile.frame?'ava-'+S.profile.frame:''}" style="width:48px;height:48px">${icon(S.profile.ava||'crown',24)}</div>
       <div style="min-width:0">
@@ -5153,39 +5681,11 @@ function profileView(){
         <span class="mut" style="font-size:13px;font-weight:600">Цвет акцента</span>
         <div class="swatch-row">${colors.map(c=>`<button class="color-swatch ${S.profile.accent===c?'on':''}" style="background:${c};--sw-col:${c}" data-a="setAccent" data-v="${c}" aria-label="${c}"></button>`).join('')}</div>
       </div>
+      ${renderCosmeticSlotInline('nick','Стиль и цвет ника','nickStyle')}
+      ${renderCosmeticSlotInline('frame','Рамка аватарки','frame')}
+      ${renderCosmeticSlotInline('badge','Значок рядом с ником','badge')}
       <button class="btn cy" data-a="saveProfile">Сохранить профиль</button>
     </div>
-  </section>
-
-  <section class="card cut" style="border-color:var(--vi)">
-    <div class="hud">
-      <div>
-        <h2>✨ Коллекция косметики (${(S.cosmetics||[]).length}/${COSMETICS.length})</h2>
-        <p class="mut" style="font-size:12.5px">Выпадает из Косметического кейса в Магазине и видна всем в Рейтинге.</p>
-      </div>
-      <button class="btn vi" style="padding:6px 11px;font-size:12px" data-a="tab" data-v="shop">Кейс косметики</button>
-    </div>
-    ${[['nick','Стили ника','nickStyle'],['frame','Рамки аватарки','frame'],['badge','Значки рядом с ником','badge']].map(([slot,label,field])=>{
-      const list=COSMETICS.filter(c=>c.slot===slot);
-      const curVal=S.profile[field]||'';
-      return `<h3 style="margin-top:12px;font-size:14.5px">${label}</h3>
-      <div class="cos-grid">
-        <button type="button" class="cos-tile ${!curVal?'equipped':''}" style="--rc:var(--line-gold)" data-a="equipCosmetic" data-slot="${slot}" data-v="">
-          <span class="rar-pill" style="--rc:#57534e">Стандарт</span>
-          <b style="font-size:13px;color:var(--ink-strong)">Без эффекта</b>
-        </button>
-        ${list.map(c=>{
-          const owned=(S.cosmetics||[]).includes(c.id);
-          const eq=curVal===c.id;
-          const rar=COS_RARITIES[c.r];
-          return `<button type="button" class="cos-tile ${eq?'equipped':''} ${!owned?'locked':''}" style="--rc:${rar.col}" data-a="equipCosmetic" data-slot="${slot}" data-v="${c.id}" ${!owned?'disabled':''}>
-            <span class="rar-pill" style="--rc:${rar.col}">${rar.n}</span>
-            <b style="font-size:13px">${c.slot==='nick'?`<span class="nick-${c.id}">${esc(c.n)}</span>`:c.ic?`${c.ic} ${esc(c.n)}`:esc(c.n)}</b>
-            <small class="mut" style="font-size:11px">${eq?'✓ Надето':owned?'Нажми, чтобы надеть':'Из кейса'}</small>
-          </button>`;
-        }).join('')}
-      </div>`;
-    }).join('')}
   </section>
 
   <section class="card cut">
@@ -5229,7 +5729,6 @@ function profileView(){
     </div>
   </section>`;
 }
-
 /* 9. BANK, WEEKLY PLAN CREATOR & SPLIT HISTORY (WITH LINK TO EXERCISE JOURNAL) */
 function bankView(){
   const b=S.bank;
@@ -5259,22 +5758,7 @@ function bankView(){
     </div>`:''}
   </section>
 
-  <section class="card cut" style="border-color:var(--gr)">
-    <h2>📅 Недельный финансовый план дисциплины</h2>
-    <p class="mut">Составь план на текущую неделю: за составление сразу <b>+${fmt(planReward(false))} </b>, а за полное выполнение — ещё <b>+${fmt(planReward(true))} и 1 Ключ</b>!</p>
-    <div class="row">
-      <label class="mut">Учёба на неделю (ч): <input type="number" min="1" max="100" id="wp-hrs-inp" value="${wp.studyHrs}" ${wp.created?'disabled':''}></label>
-      <label class="mut">Тренировок на неделю: <input type="number" min="1" max="20" id="wp-wk-inp" value="${wp.workouts}" ${wp.created?'disabled':''}></label>
-      ${!wp.created?`<button class="btn gr" data-a="createWeeklyPlan">Утвердить план недели (+${fmt(planReward(false))})</button>`:
-        `<span style="color:var(--gr);font-weight:700">${wp.completedPaid?'🏆 План недели выполнен. Бонус получен!':'✓ План активен на эту неделю'}</span>`}
-    </div>
-    ${wp.created?`
-      <div class="stats" style="margin-top:10px">
-        <div class="st"><span>Учёба за неделю</span><b>${(wProg.min/60).toFixed(1)} / ${wp.studyHrs} ч</b></div>
-        <div class="st g"><span>Тренировки за неделю</span><b>${wProg.wk} / ${wp.workouts} трен.</b></div>
-      </div>
-    `:''}
-  </section>
+
 
   <section class="card cut"><button class="btn gh" data-a="tab" data-v="history">История учёбы, спорта и выплат</button></section>`;
 }
@@ -5314,10 +5798,17 @@ function settingsView(){
     ${onlineProfile?'<button class="btn cy" data-a="accountLogin">Войти через Telegram</button>':''}</section>`:
     !serverReady?`<section class="card cut"><h2>Профиль Telegram</h2><button class="btn cy" data-a="retryLoad">Повторить подключение</button>
     <button class="btn gh" data-a="enterGuest">Зайти как гость</button></section>`:'';
-  return `${accountPanel}<section class="card cut"><h2>Экран, звук и обучение</h2><div class="row">
-    <button class="btn gh" data-a="fullscreen">Полный экран</button>
-    <button class="btn gh" data-a="showModal" data-v="audio">Громкость</button>
-    <button class="btn gh" data-a="openTour">Пройти обучение заново</button></div></section>
+  const sInfo=syncBadgeInfo();
+  return `${accountPanel}<section class="card cut">
+    <h2>Экран, звук и синхронизация</h2>
+    <p class="mut" style="font-size:12.5px">Статус синхронизации: <b style="color:${sInfo.cls==='ok'?'var(--gr)':sInfo.cls==='err'?'var(--red)':'var(--cy)'}">${sInfo.ic} ${esc(sInfo.title)}</b></p>
+    <div class="row">
+      <button class="btn cy" data-a="showModal" data-v="sync">${sInfo.ic} Синхронизация данных</button>
+      <button class="btn gh" data-a="showModal" data-v="audio">${icon(S.mute?'mute':'snd',15)} Микшер громкости${S.mute?' (выкл)':''}</button>
+      <button class="btn gh" data-a="fullscreen">Полный экран</button>
+      <button class="btn gh" data-a="openTour">Пройти обучение заново</button>
+    </div>
+  </section>
   <section class="card cut" style="border-color:var(--cy)">
     <h2>⚙️ Настройки наград и правил</h2>
     <div class="cfg">
@@ -5331,6 +5822,25 @@ function settingsView(){
         <span style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-k="full" ${S.cfg.full?'checked':''} style="width:auto"> Досрочный побег оплачивает остаток плана</span>
       </label>
     </div>
+  </section>
+
+  <section class="card cut" style="border-color:var(--cy)">
+    <h2>🎁 Пригласи друга (+3 🔑)</h2>
+    <p class="mut">Отправь другу свою реферальную ссылку. Как только он зайдёт в StatTrack и завершит регистрацию, ты получишь <b>+3 🔑 Ключа</b>!</p>
+    ${(()=>{
+      const myId=tg?.initDataUnsafe?.user?.id||'';
+      const botName=refState.botUsername||'';
+      const refLink=(myId&&botName)?`https://t.me/${botName}?start=ref_${myId}`:(myId?`https://t.me/ТВОЙ_БОТ?start=ref_${myId}`:'Войди через Telegram, чтобы получить ссылку');
+      return `<div class="ref-box">
+        <input type="text" id="ref-link-inp" readonly value="${esc(refLink)}">
+        <button class="btn cy" data-a="copyRefLink" ${!myId?'disabled':''}>📋 Копировать</button>
+        ${myId&&botName?`<button class="btn gr" data-a="shareRefLink">📤 Поделиться</button>`:''}
+      </div>
+      <div class="row" style="justify-content:space-between;margin-top:8px">
+        <span class="mut" style="font-size:12.5px">Приглашено друзей: <b>${refState.refCount||0}</b></span>
+        ${(refState.pendingRefKeys||0)>0?`<button class="btn ye" data-a="claimRefKeys">🎁 Забрать +${refState.pendingRefKeys} 🔑</button>`:''}
+      </div>`;
+    })()}
   </section>
 
   <section class="card cut" style="border-color:var(--gr)">
@@ -5394,7 +5904,7 @@ function settingsView(){
 
 /* MODAL RENDER (INCLUDING 30-DAY STREAK PROGRESSION WINDOW) */
 function renderModal(){
-  $('.wrap').inert=!cloudLoaded||!S.setupDone||!S.tourDone||Boolean(modalState);
+  $('.wrap').inert=!cloudLoaded||!S.setupDone||Boolean(modalState)||Boolean(prizeNotice)||Boolean(S.quests?.autoNotice);
   if(renderExtraModal())return;
   if(!modalState){$('#modal-root').innerHTML='';return;}
   if(modalState==='streak'){
@@ -5503,6 +6013,45 @@ function renderModal(){
 }
 
 let lbData={loading:false,error:'',items:[],visitors:[],prevWeek:null,champStudyId:null,champWorkId:null,sort:'study',period:'week'};
+let refState={botUsername:'',pendingRefKeys:0,refCount:0,loaded:false};
+async function loadRefStatus(){
+  if(guestMode||!onlineProfile)return;
+  try{
+    const res=await fetch(BACKEND_URL+'/api/ref/status',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({initData:tg.initData,user_id:tg.initDataUnsafe.user.id})
+    });
+    if(!res.ok)return;
+    const data=await res.json();
+    if(data&&data.ok){
+      refState.botUsername=data.botUsername||'';
+      refState.pendingRefKeys=Number(data.pendingRefKeys)||0;
+      refState.refCount=Number(data.refCount)||0;
+      refState.loaded=true;
+      renderHeader();
+      if(S.tab==='settings')render();
+    }
+  }catch{}
+}
+let prizeNotice=null;
+function checkWeeklyChampionPrize(){
+  const wk=lbData.prevWeek?.weekKey;
+  if(!wk||!cloudLoaded||!S.setupDone)return;
+  const titles=myChampTitles();
+  if(!titles.length)return;
+  S.claimedWeekPrizes=S.claimedWeekPrizes||[];
+  if(S.claimedWeekPrizes.includes(wk))return;
+  S.claimedWeekPrizes.push(wk);
+  const prizeKeys=titles.length*3;
+  S.stats.keys=(S.stats.keys||0)+prizeKeys;
+  S.stats.keyBalance=(S.stats.keyBalance||0)+prizeKeys;
+  const cats=titles.map(t=>t==='study'?'Учёба (+3 🔑)':'Спорт (+3 🔑)').join(' и ');
+  addBankLog(`👑 Призовой фонд чемпиона недели (${lbData.prevWeek.weekRange||wk}): ${cats}`,0);
+  prizeNotice={range:lbData.prevWeek.weekRange||wk,keys:prizeKeys,cats};
+  saveNow();
+  if(!modalState)renderModal();
+}
 function myChampTitles(){
   const myId=tg?.initDataUnsafe?.user?.id?Number(tg.initDataUnsafe.user.id):null;
   if(!myId)return [];
@@ -5528,6 +6077,7 @@ async function loadLeaderboard(){
     lbData.prevWeek=data?.prevWeek||null;
     lbData.champStudyId=data?.champStudyId||data?.prevWeek?.studyTop?.[0]?.user_id||null;
     lbData.champWorkId=data?.champWorkId||data?.prevWeek?.workTop?.[0]?.user_id||null;
+    checkWeeklyChampionPrize();
     renderHeader();
   }catch(err){
     lbData.error='Не удалось загрузить рейтинг с сервера ('+(err.message||'нет ответа /api/leaderboard')+').';
@@ -5536,6 +6086,7 @@ async function loadLeaderboard(){
     if(S.tab==='rating')render();
   }
 }
+let lbLimit=10;
 function ratingView(){
   let mode=lbData.sort||'study';
   if(!S.isAdmin&&(mode==='streak'||mode==='visits'))mode='study';
@@ -5566,7 +6117,9 @@ function ratingView(){
     .sort((a,b)=>getVal(b)-getVal(a));
 
   const top3=sorted.slice(0,3);
-  const rest=sorted.slice(3);
+  const rest=sorted.slice(3,lbLimit);
+  const hasMore=sorted.length>lbLimit;
+
   const podSlot=(u,rank)=>{
     if(!u)return `<div class="pod-col pod-${rank}"><div class="pod-block" style="opacity:.35"><span class="pod-rank-num">#${rank}</span><span class="pod-sub">Свободно</span></div></div>`;
     const medal=rank===1?'👑':rank===2?'🥈':'🥉';
@@ -5618,19 +6171,18 @@ function ratingView(){
       :'Глобальные лидеры за всё время';
 
   return `<section class="card cut" style="border-color:var(--ye)">
-    <div class="hud">
-      <div>
-        <h2>🏆 Рейтинг игроков</h2>
-        <p class="mut" style="font-size:12.5px">${periodSubtitle}</p>
-      </div>
-      <button class="btn cy" data-a="refreshLeaderboard" ${lbData.loading?'disabled':''}>${lbData.loading?'Загрузка…':'🔄 Обновить'}</button>
+    <div>
+      <h2>🏆 Рейтинг игроков</h2>
+      <p class="mut" style="font-size:12.5px">${periodSubtitle}</p>
     </div>
-    <div class="chips">
+    <div class="lb-cat-row">
       <button class="chip cut-sm ${mode==='study'?'on':''}" data-a="setLbSort" data-v="study">📚 Учёба</button>
       <button class="chip cut-sm ${mode==='work'?'on':''}" data-a="setLbSort" data-v="work">⚔️ Спорт</button>
-      ${S.isAdmin?`<button class="chip cut-sm ${mode==='streak'?'on':''}" data-a="setLbSort" data-v="streak">🔥 Серия (Админ)</button>`:''}
-      ${S.isAdmin?`<button class="chip cut-sm ${mode==='visits'?'on':''}" data-a="setLbSort" data-v="visits">👁️ Визиты (${lbData.visitors.length})</button>`:''}
     </div>
+    ${S.isAdmin?`<div class="lb-cat-row" style="margin-top:0">
+      <button class="chip cut-sm ${mode==='streak'?'on':''}" data-a="setLbSort" data-v="streak">🔥 Серия (Админ)</button>
+      <button class="chip cut-sm ${mode==='visits'?'on':''}" data-a="setLbSort" data-v="visits">👁️ Визиты (${lbData.visitors.length})</button>
+    </div>`:''}
     ${(mode==='study'||mode==='work')?`<div class="lb-period-row">
       <button class="chip cut-sm ${period==='week'?'on':''}" data-a="setLbPeriod" data-v="week">📅 Неделя</button>
       <button class="chip cut-sm ${period==='all'?'on':''}" data-a="setLbPeriod" data-v="all">🌍 Всё время</button>
@@ -5663,8 +6215,14 @@ function ratingView(){
           </div>
           <div class="lb-val">${fmtVal(u)}</div>
         </div>`).join('')}</div>`:''}
+        ${hasMore?`<div class="row" style="justify-content:center;margin-top:10px">
+          <button class="btn gh" data-a="moreLb">Показать ещё (+10) • осталось ${sorted.length-lbLimit}</button>
+        </div>`:''}
       `:'<p class="mut">Пока нет участников в этом рейтинге. Нажми «Обновить».</p>'}
     `}
+    <div class="lb-refresh-wrap">
+      <button class="btn gh lb-refresh-btn" data-a="refreshLeaderboard" ${lbData.loading?'disabled':''}>${lbData.loading?'Загрузка…':'🔄 Обновить'}</button>
+    </div>
   </section>`;
 }
 function render(){
@@ -5682,6 +6240,9 @@ function render(){
     settings:settingsView,
     rating:ratingView
   };
+  if(S.tab==='ach')S.tab='home';
+  if(S.tab==='gym'){S.tab='work';workSubTab='gym';}
+  if(S.setupDone&&!S.tourDone&&S.tab==='home')S.tab='study';
   $('#main').innerHTML=(views[S.tab]||homeView)();
   if(S.tab==='home')drawHeroArt();
   renderModal();
@@ -5912,7 +6473,12 @@ function habitsView(){
       <div class="chips" style="margin:0">
         ${allowedDays.map(d=>`<button type="button" class="chip cut-sm ${selectedHabitDate===d.k?'on':''}" data-a="setHabitDate" data-v="${d.k}">${d.lbl} (${esc(d.shortDate)})</button>`).join('')}
       </div>
-    </div>`:'<p class="mut">Создай ежедневную или кастомную привычку (например, «Пить креатин») и отмечай выполнение галочкой.</p>'}
+    </div>`:`<p class="mut">Создай свою привычку или добавь готовый шаблон в 1 клик:</p>
+    <div class="tpl-row">
+      <button class="chip cut-sm" data-a="addHabitTpl" data-v="Вода 2л">+ Вода 2л</button>
+      <button class="chip cut-sm" data-a="addHabitTpl" data-v="Зарядка 10 мин">+ Зарядка 10 мин</button>
+      <button class="chip cut-sm" data-a="addHabitTpl" data-v="Чтение 20 мин">+ Чтение 20 мин</button>
+    </div>`}
   </section>
   ${list.map(h=>{
     const doneDay=Boolean(h.logs&&h.logs[activeDay.k]);
@@ -6187,44 +6753,38 @@ function renderExtraModal(){
     </div>`,false);
     return true;
   }
-  if(!S.setupDone&&!S.profileStepDone){
-    const setupNick=S.profile.nick==='Негорящий'?'':S.profile.nick;
-    const setupTitle=S.profile.title==='Искатель Пепла'?'':S.profile.title;
-    modalShell(guestMode?'Гостевой профиль':'Настрой свой профиль',`<div class="entry-form">
-      <small class="mut">Шаг 1 из 2</small>
-      <label class="entry-field entry-primary" for="setup-nick">Твой ник
+  if(!S.setupDone){
+    const tgName=tg?.initDataUnsafe?.user?.first_name||'';
+    const setupNick=(S.profile.nick&&S.profile.nick!=='Негорящий')?S.profile.nick:tgName;
+    modalShell('STATTRACK',`<div class="entry-form">
+      <p class="mut" style="margin:0">Твой трекер учёбы, спорта и привычек. Введи имя для рейтинга — и можно начинать.</p>
+      <label class="entry-field entry-primary" for="setup-nick">Имя в рейтинге
         <input type="text" id="setup-nick" maxlength="24" value="${esc(setupNick)}" placeholder="Введите имя" autocomplete="nickname">
       </label>
-      <label class="entry-field" for="setup-title">Подпись под ником
-        <input type="text" id="setup-title" maxlength="36" value="${esc(setupTitle)}" placeholder="Введите титул (необязательно)">
-      </label>
-      <div class="entry-actions"><p class="form-msg" role="status"></p><button class="btn cy" data-a="nextSetup">Далее</button></div>
-      ${guestMode?'<small class="mut">Гостевой прогресс хранится на этом устройстве.</small>':''}
-      ${guestMode&&!onlineProfile?'<button class="btn gh" data-a="enterGuest">Зайти как гость</button>':''}
+      <div class="entry-actions"><p class="form-msg" role="status"></p><button class="btn cy" data-a="nextSetup">Войти</button></div>
       ${guestMode&&onlineProfile?'<button class="btn gh" data-a="accountLogin">Вернуться к входу через Telegram</button>':''}
     </div>`,false);return true;
   }
   if(modalState==='goal'){modalShell(goalEditorId?'Настроить цель':'Добавить цель',goalForm(S.goals.find(g=>g.id===goalEditorId)));return true;}
   if(modalState==='task'){const g=S.goals.find(g=>g.id===goalEditorId);if(g){modalShell(taskEditorId?'Изменить подцель':'Добавить подцель',taskForm(g));return true;}}
-  if(!S.setupDone||modalState==='rules'){
-    modalShell('Условия выплаты',requirementsForm(!S.setupDone),S.setupDone);
+  if(modalState==='rules'){
+    modalShell('Условия выплаты',requirementsForm(false),true);
     return true;
   }
-  if((S.setupDone&&!S.tourDone&&!modalState)||modalState==='tour'){
-    const idx=Math.max(0,Math.min(TOUR_STEPS.length-1,tourStep));
-    const step=TOUR_STEPS[idx];
-    const isLast=idx===TOUR_STEPS.length-1;
-    modalShell(step.t,`<div class="tour-step-ind">Шаг ${idx+1} из ${TOUR_STEPS.length}</div>
-      <div class="tour-dots">${TOUR_STEPS.map((_,i)=>`<div class="tour-dot ${i===idx?'on':i<idx?'done':''}"></div>`).join('')}</div>
-      <p class="tour-lead">${esc(step.lead)}</p>
-      <ul class="tour-points">${step.pts.map(([k,v])=>`<li><b>${esc(k)}</b>${esc(v)}</li>`).join('')}</ul>
-      <div class="tour-actions">
-        <button class="btn gh" data-a="tourSkip">Пропустить</button>
-        <div class="tour-nav">
-          ${idx>0?'<button class="btn gh" data-a="tourPrev">Назад</button>':''}
-          <button class="btn cy" data-a="${isLast?'tourFinish':'tourNext'}">${isLast?'Начать':'Далее'}</button>
-        </div>
-      </div>`,false);
+  if(prizeNotice&&!modalState){
+    const pn=prizeNotice;
+    modalShell('👑 Призовой фонд недели!',`<p class="mut" style="margin:8px 0">Поздравляем с победой на прошлой неделе (${esc(pn.range)})!</p>
+      <div class="kv">Начислено за ${esc(pn.cats)}: <b>+${pn.keys} 🔑</b></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn cy" data-a="dismissPrizeNotice">Отлично!</button></div>`,false);
+    return true;
+  }
+  if(S.quests?.autoNotice&&!modalState){
+    const an=S.quests.autoNotice;
+    const rewParts=[an.money?fmt(an.money):'',an.keys?`🔑 ${an.keys}`:'',an.chests?`📦 ${an.chests}`:''].filter(Boolean).join(' + ');
+    modalShell('📜 Прошлые квесты собраны!',`<p class="mut" style="margin:8px 0">Несобранные награды за <b>${esc(an.date)}</b> были автоматически зачислены на твой счёт:</p>
+      <ul class="tour-points">${(an.names||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+      <div class="kv">Итого получено: <b>${rewParts||'Награды зачислены'}</b></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn cy" data-a="dismissAutoNotice">Понятно</button></div>`,false);
     return true;
   }
   if(modalState==='cosOdds'){
@@ -6318,9 +6878,12 @@ const A={
     S.isAdmin=true;modalState=null;snd('key');save();render();
   },
   adminLogout:()=>{S.isAdmin=false;if(lbData.sort==='streak'||lbData.sort==='visits')lbData.sort='study';modalState=null;snd('tick');save();render();},
-  refreshLeaderboard:()=>{snd('tick');loadLeaderboard();},
-  setLbSort:d=>{lbData.sort=d.v;snd('tick');render();},
-  setLbPeriod:d=>{lbData.period=['all','week','prev'].includes(d.v)?d.v:'all';snd('tick');render();},
+  refreshLeaderboard:()=>{lbLimit=10;snd('tick');loadLeaderboard();},
+  setLbSort:d=>{lbData.sort=d.v;lbLimit=10;snd('tick');render();},
+  setLbPeriod:d=>{lbData.period=['all','week','prev'].includes(d.v)?d.v:'all';lbLimit=10;snd('tick');render();},
+  moreLb:()=>{lbLimit+=10;snd('tick');render();},
+  setWorkSubTab:d=>{workSubTab=d.v==='gym'?'gym':'log';if(workSubTab==='log')S.gym.current=null;snd('tick');render();},
+  toggleCosExpand:d=>{const s=d.v;if(s in cosExpand){cosExpand[s]=!cosExpand[s];snd('tick');render();}},
   openDayDetail:d=>{dayDetailKey=d.v;modalState='dayDetail';renderModal();snd('tick');},
   habitForm:d=>{habitEditorId=d.v||null;modalState='habit';renderModal();},
   toggleHabitDay:(d,e)=>{e?.target?.classList.toggle('on');},
@@ -6378,12 +6941,90 @@ const A={
   },
   nextSetup:()=>{
     const nick=$('#setup-nick').value.trim();
-    if(!nick){$('.form-msg').textContent='Введи ник.';return;}
-    S.profile.nick=nick;S.profile.title=$('#setup-title').value.trim();
-    S.profileStepDone=true;save();renderModal();
+    if(!nick){$('.form-msg').textContent='Введи имя.';return;}
+    S.profile.nick=nick;
+    S.profile.title='Новичок';
+    S.profileStepDone=true;
+    S.setupDone=true;
+    S.tab=S.tourDone?'home':'study';
+    saveNow();render();
   },
   previousSetup:()=>{S.profileStepDone=false;save();renderModal();},
-  openTour:()=>{tourStep=0;modalState='tour';snd('tick');renderModal();},
+  openTour:()=>{S.tourDone=false;onbDemo={running:false,done:false,leftSec:900,timer:null,toast:''};S.tab='study';modalState=null;snd('tick');save();render();},
+  skipOnb:()=>{clearInterval(onbDemo.timer);onbDemo={running:false,done:false,leftSec:900,timer:null,toast:''};S.tourDone=true;S.tab='home';snd('tick');save();render();},
+  startOnbStudy:()=>{
+    if(onbDemo.running)return;
+    onbDemo.running=true;onbDemo.done=false;onbDemo.leftSec=900;onbDemo.toast='';
+    snd('tick');render();
+    const totalTicks=100; // 10 seconds at 100ms
+    let tick=0;
+    onbDemo.timer=setInterval(()=>{
+      tick++;
+      onbDemo.leftSec=Math.max(0,Math.round(900*(1-tick/totalTicks)));
+      const tm=$('#onb-tm'), rg=$('#onb-ring');
+      if(tm)tm.textContent=`${String(Math.floor(onbDemo.leftSec/60)).padStart(2,'0')}:${String(onbDemo.leftSec%60).padStart(2,'0')}`;
+      if(rg)rg.style.setProperty('--p',(tick/totalTicks)*100);
+      if(tick>=totalTicks){
+        clearInterval(onbDemo.timer);
+        onbDemo.running=false;onbDemo.done=true;
+        snd('done');burst('#dfa655',90);
+        render();
+      }
+    },100);
+  },
+  startOnbWork:()=>{
+    onbDemo.done=true;onbDemo.toast='';
+    snd('done');burst('#52a86f',80);
+    render();
+  },
+  finishOnbToRating:()=>{
+    S.tourDone=true;
+    onbDemo={running:false,done:false,leftSec:900,timer:null,toast:''};
+    S.tab='rating';
+    if(!lbData.items.length&&!lbData.loading)loadLeaderboard();
+    snd('key');burst('#f5d061',100);
+    save();render();
+  },
+  addHabitTpl:d=>{
+    const n=(d.v||'').trim();if(!n)return;
+    S.habits.push({id:uid(),n,freq:'daily',color:GOAL_COLORS[S.habits.length%GOAL_COLORS.length],days:[0,1,2,3,4],logs:{}});
+    snd('done');save();render();
+  },
+  dismissAutoNotice:()=>{if(S.quests)S.quests.autoNotice=null;save();render();snd('tick');},
+  dismissPrizeNotice:()=>{prizeNotice=null;render();snd('tick');},
+  copyRefLink:()=>{
+    const inp=$('#ref-link-inp');if(!inp)return;
+    try{navigator.clipboard.writeText(inp.value);snd('done');alert('Реферальная ссылка скопирована!');}
+    catch{inp.select();document.execCommand('copy');snd('done');alert('Реферальная ссылка скопирована!');}
+  },
+  shareRefLink:()=>{
+    const inp=$('#ref-link-inp');if(!inp)return;
+    const url=encodeURIComponent(inp.value);
+    const txt=encodeURIComponent('Залетай в StatTrack — трекер учёбы, спорта и привычек прямо в Telegram!');
+    const shareUrl=`https://t.me/share/url?url=${url}&text=${txt}`;
+    if(tg?.openTelegramLink)tg.openTelegramLink(shareUrl);
+    else window.open(shareUrl,'_blank');
+  },
+  claimRefKeys:async()=>{
+    if(guestMode||!onlineProfile||(refState.pendingRefKeys||0)<=0)return;
+    try{
+      const res=await fetch(BACKEND_URL+'/api/ref/claim',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({initData:tg.initData,user_id:tg.initDataUnsafe.user.id})
+      });
+      const data=await res.json();
+      const got=Number(data?.claimedKeys)||0;
+      if(got>0){
+        S.stats.keys=(S.stats.keys||0)+got;
+        S.stats.keyBalance=(S.stats.keyBalance||0)+got;
+        refState.pendingRefKeys=0;
+        addBankLog(`🎁 Реферальный бонус: +${got} 🔑 Ключей!`,0);
+        snd('key');burst('#f5d061',120);
+        saveNow();render();
+      }
+    }catch{}
+  },
   tourNext:()=>{tourStep=Math.min(TOUR_STEPS.length-1,tourStep+1);snd('tick');renderModal();},
   tourPrev:()=>{tourStep=Math.max(0,tourStep-1);snd('tick');renderModal();},
   tourSkip:()=>{S.tourDone=true;modalState=null;tourStep=0;snd('tick');save();render();},
@@ -6437,7 +7078,7 @@ const A={
   openGymForWorkout:d=>{
     const w=S.logWork.find(x=>x.id===d.v);if(!w)return;
     prepareWorkout(w);S.gym.current=w.id;selectedGroup='';selectedExercise='';
-    A.tab({v:'gym'});
+    workSubTab='gym';A.tab({v:'work'});
   },
   groupPick:d=>{selectedGroup=d.v;selectedExercise='';render();},
   exercisePick:d=>{selectedExercise=d.v;render();},
@@ -6555,6 +7196,15 @@ const A={
   },
 
   tab:d=>{
+    if(!S.tourDone&&d.v==='rating'&&!onbDemo.done){
+      onbDemo.toast='Сначала пройди быстрый пробный блок в «Учёбе» или отметь тренировку в «Спорте», чтобы увидеть себя в рейтинге.';
+      S.tab='study';
+      render();snd('tick');
+      return;
+    }
+    if(!S.tourDone&&d.v==='rating'&&onbDemo.done){
+      S.tourDone=true;onbDemo.done=false;onbDemo.toast='';save();
+    }
     historyLimit=40;S.tab=d.v;
     if(d.v==='rating'&&!lbData.items.length&&!lbData.loading)loadLeaderboard();
     modalState=null;
@@ -6782,7 +7432,7 @@ const A={
   },
   equipCosmetic:d=>{
     const slot=d.slot, val=d.v||'';
-    if(val&&!(S.cosmetics||[]).includes(val))return;
+    if(val&&!(S.cosmetics||[]).includes(val)&&!(val==='rainbow_skull'&&S.isAdmin))return;
     if(slot==='nick')S.profile.nickStyle=val;
     else if(slot==='frame')S.profile.frame=val;
     else if(slot==='badge')S.profile.badge=val;
@@ -6835,18 +7485,30 @@ const A={
       S.shop.lastCosWon=`🔄 Дубликат: «${winItem.n}» (${rar.n}) — возвращено +1 🔑!`;
     }else{
       S.cosmetics.push(winItem.id);
-      S.shop.lastCosWon=`🎉 Выбито: «${winItem.n}» (${rar.n})! Надень в Профиле.`;
+      S.shop.lastCosWon=`🎉 Выбито: «${winItem.n}» (${rar.n})!`;
     }
+    shopSpinUI.cosOpen=true;
+    shopSpinUI.cosDrop=null;
     save();
+    render();
     const track=$('#cos-roulette-track');
-    if(!track){render();return;}
-    cosSpinning=true;
-    const winIdx=36;
-    const cards=track.querySelectorAll('.r-card');
-    if(cards[winIdx]){
-      cards[winIdx].style.setProperty('--rc',rar.col);
-      cards[winIdx].innerHTML=`<span class="rar-pill" style="--rc:${rar.col};font-size:9px;margin-bottom:4px">${rar.n}</span><b style="color:${rar.col}">${winItem.ic?winItem.ic+' ':''}${winItem.n}</b>`;
+    if(!track){
+      shopSpinUI.cosDrop={n:winItem.n,ic:winItem.ic||'',col:rar.col,rar:rar.n,isDup};
+      shopSpinUI.cosOpen=false;
+      render();
+      return;
     }
+    cosSpinning=true;
+    const strip=buildMixedCosmeticStrip(45);
+    const winIdx=36;
+    strip[winIdx]=winItem;
+    track.innerHTML=strip.map(it=>{
+      const rObj=COS_RARITIES[it.r];
+      return `<div class="r-card cut-sm" style="--rc:${rObj.col}">
+        <span class="rar-pill" style="--rc:${rObj.col};font-size:9px;margin-bottom:4px">${rObj.n}</span>
+        <b style="color:${rObj.col}">${it.ic?it.ic+' ':''}${esc(it.n)}</b>
+      </div>`;
+    }).join('');
     const viewportW=track.parentElement.clientWidth;
     const cardW=136;
     const targetOffset=(winIdx*cardW)-(viewportW/2)+(128/2)+rnd(-24,24);
@@ -6858,9 +7520,11 @@ const A={
     [120,260,420,600,800,1050,1350,1700,2100,2550,3000].forEach(ms=>setTimeout(()=>snd('tick'),ms));
     setTimeout(()=>{
       cosSpinning=false;
+      shopSpinUI.cosOpen=false;
+      shopSpinUI.cosDrop={n:winItem.n,ic:winItem.ic||'',col:rar.col,rar:rar.n,isDup};
       snd('key');burst(rar.col,140);
       if(S.tab==='shop')render();
-    },3500);
+    },3550);
   },
   spinCase:d=>{
     if(caseSpinning)return;
@@ -6869,27 +7533,35 @@ const A={
     if(isFree)S.stats.chests--;
     else S.stats.keyBalance--;
 
-    /* Weighted random pick for index 36 */
     const totW=SHOP_ITEMS.reduce((a,b)=>a+b.w,0);
     let rw=Math.random()*totW, winItem=SHOP_ITEMS[0];
     for(const it of SHOP_ITEMS){rw-=it.w;if(rw<=0){winItem=it;break}}
 
     S.inv[winItem.id]=(S.inv[winItem.id]||0)+1;
     S.shop.lastWon=winItem.n;
+    shopSpinUI.weaponOpen=true;
+    shopSpinUI.weaponDrop=null;
     save();
+    render();
     const track=$('#roulette-track');
-    if(!track){render();return;}
-
-    caseSpinning=true;
-    const winIdx=36;
-    const cards=track.querySelectorAll('.r-card');
-    if(cards[winIdx]){
-      cards[winIdx].style.setProperty('--rc',winItem.col);
-      cards[winIdx].innerHTML=`<div style="color:${winItem.col}">${icon(winItem.ic,24)}</div><b>${winItem.n}</b>`;
+    if(!track){
+      shopSpinUI.weaponDrop={n:winItem.n,ic:winItem.ic,col:winItem.col};
+      shopSpinUI.weaponOpen=false;
+      render();
+      return;
     }
 
+    caseSpinning=true;
+    const strip=buildMixedShopStrip(45);
+    const winIdx=36;
+    strip[winIdx]=winItem;
+    track.innerHTML=strip.map(it=>`<div class="r-card cut-sm" style="--rc:${it.col}">
+      <div style="color:${it.col}">${icon(it.ic,24)}</div>
+      <b>${esc(it.n)}</b>
+    </div>`).join('');
+
     const viewportW=track.parentElement.clientWidth;
-    const cardW=136; /* 128px + 8px gap */
+    const cardW=136;
     const targetOffset=(winIdx*cardW)-(viewportW/2)+(128/2)+rnd(-24,24);
 
     track.style.transition='none';
@@ -6902,11 +7574,12 @@ const A={
 
     setTimeout(()=>{
       caseSpinning=false;
+      shopSpinUI.weaponOpen=false;
+      shopSpinUI.weaponDrop={n:winItem.n,ic:winItem.ic,col:winItem.col};
       snd('key');burst(winItem.col,130);
       if(S.tab==='shop')render();
-    },3500);
+    },3550);
   },
-
   /* QUESTS */
   doMiniWorkout:()=>{
     S.quests.miniDone=true;
@@ -6926,6 +7599,13 @@ const A={
     }
     if(q.chests>0)S.stats.chests=(S.stats.chests||0)+q.chests;
     if(q.keys>0)S.stats.keyBalance=(S.stats.keyBalance||0)+q.keys;
+    const dailyIds=['d_1h','d_mini','d_combo','d_doors'];
+    if(dailyIds.every(k=>S.quests.claimed[k])&&!S.quests.claimed['d_all_bonus']){
+      S.quests.claimed['d_all_bonus']=true;
+      S.stats.keys=(S.stats.keys||0)+1;
+      S.stats.keyBalance=(S.stats.keyBalance||0)+1;
+      addBankLog('🏆 Все ежедневные квесты выполнены: +1 🔑 Ключ!',0);
+    }
     snd('key');burst('#d4af37',110);
     save();render();
   },
@@ -7073,7 +7753,7 @@ $('#import-file-inp')?.addEventListener('change',e=>{
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');
-  if((!cloudLoaded||!S.setupDone||!S.tourDone||modalState)&&!e.target.closest('#modal-root'))return;
+  if((!cloudLoaded||!S.setupDone||modalState||prizeNotice||S.quests?.autoNotice)&&!e.target.closest('#modal-root'))return;
   if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset,e);
 });
 
@@ -7126,7 +7806,7 @@ document.addEventListener('change',e=>{
 
 /* TIMER LOOP (STUDY LABYRINTH) */
 setInterval(()=>{
-  if(cloudLoaded&&S.setupDone&&!caseSpinning&&((S.tab==='shop'&&S.shop.day!==toDayKey())||(S.tab==='bank'&&S.rules.weekKey!==toWeekKey()))){syncCalendarState();render();}
+  if(cloudLoaded&&S.setupDone&&!caseSpinning&&!cosSpinning&&((S.tab==='shop'&&S.shop.day!==toDayKey())||(S.tab==='bank'&&S.rules.weekKey!==toWeekKey()))){syncCalendarState();render();}
   const r=S.run.study;
   if(cloudLoaded&&S.setupDone&&r&&r.phase==='warmup'&&r.warmup&&!r.warmup.paused){
     r.warmup.left=r.warmup.end-Date.now();
@@ -7229,10 +7909,11 @@ $('#tabs')?.addEventListener('wheel',e=>{
   }
 },{passive:false});
 
+syncCalendarState();
 render();
 loadCloudProfile();
 setTimeout(sendVisitPing,1500);
-setTimeout(()=>{if(!guestMode&&onlineProfile)loadLeaderboard();},2600);
+setTimeout(()=>{if(!guestMode&&onlineProfile){loadLeaderboard();loadRefStatus();}},2200);
 })();
 </script>
 </body>
