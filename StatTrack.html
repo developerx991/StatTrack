@@ -3022,6 +3022,77 @@ button.habit-dot:disabled {
   text-align: center;
   animation: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* === V19: EXPANDED COSMETICS (36 ITEMS) + RAINBOW GLOW === */
+.nick-rainbow {
+  filter: drop-shadow(0 0 8px rgba(255, 190, 90, 0.72));
+}
+.nick-sand_grad {
+  background: linear-gradient(90deg, #d6b88d, #f5e6cc, #b89463, #f5e6cc);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  animation: rainbowShift 5s linear infinite; font-weight: 700;
+}
+.nick-moss_grad {
+  background: linear-gradient(90deg, #6ee7b7, #a7f3d0, #34d399, #d1fae5);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  animation: rainbowShift 5s linear infinite; font-weight: 700;
+}
+.nick-sunset_glow {
+  color: #fb923c !important;
+  text-shadow: 0 0 10px rgba(249, 115, 22, 0.78);
+  font-weight: 700;
+}
+.nick-cyan_neon {
+  color: #22d3ee !important;
+  text-shadow: 0 0 11px rgba(6, 182, 212, 0.8);
+  font-weight: 700;
+}
+.nick-sakura_grad {
+  background: linear-gradient(90deg, #f9a8d4, #fbcfe8, #f472b6, #fde2f3);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  animation: rainbowShift 4.2s linear infinite; font-weight: 700;
+}
+.nick-lightning_grad {
+  background: linear-gradient(90deg, #38bdf8, #ffffff, #818cf8, #e0f2fe);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.7));
+  animation: rainbowShift 3.4s linear infinite; font-weight: 700;
+}
+.nick-blood_moon {
+  background: linear-gradient(90deg, #dc2626, #f87171, #7f1d1d, #ef4444);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.8));
+  animation: rainbowShift 3.2s linear infinite; font-weight: 700;
+}
+
+/* 5 New Avatar Frames */
+.ava-frame_bronze {
+  border-color: #d97706 !important;
+  box-shadow: 0 0 0 2px #78350f, 0 0 12px rgba(217, 119, 6, 0.55) !important;
+}
+.ava-frame_emerald {
+  border-color: #34d399 !important;
+  box-shadow: 0 0 0 2px #065f46, 0 0 14px rgba(52, 211, 153, 0.65) !important;
+}
+.ava-frame_neon {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 0 2px #0e7490, 0 0 16px rgba(34, 211, 238, 0.78) !important;
+}
+.ava-frame_crimson {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px #7f1d1d, 0 0 18px rgba(239, 68, 68, 0.85) !important;
+  animation: framePulseFire 2.1s ease-in-out infinite;
+}
+.ava-frame_prism {
+  border-color: #f472b6 !important;
+  box-shadow: 0 0 0 2px #38bdf8, 0 0 20px rgba(192, 132, 252, 0.92) !important;
+  animation: framePulseSun 2s ease-in-out infinite;
+}
 </style>
 </head>
 <body>
@@ -3088,28 +3159,51 @@ const COS_RARITIES={
   5:{n:'Легендарный',col:'#f5c542'}
 };
 const COSMETICS=[
-  {id:'ash_grad',slot:'nick',n:'Пепельный градиент',r:1,w:12},
-  {id:'frost_grad',slot:'nick',n:'Ледяной градиент',r:1,w:12},
-  {id:'frame_steel',slot:'frame',n:'Рамка «Рыцарская сталь»',r:1,w:11},
-  {id:'badge_sword',slot:'badge',n:'Значок «Меч Пепла»',ic:'⚔️',r:1,w:11},
+  /* Редкий (8 шт., 44%) */
+  {id:'ash_grad',slot:'nick',n:'Пепельный градиент',r:1,w:6},
+  {id:'frost_grad',slot:'nick',n:'Ледяной градиент',r:1,w:6},
+  {id:'sand_grad',slot:'nick',n:'Песчаный градиент',r:1,w:5.5},
+  {id:'moss_grad',slot:'nick',n:'Мятный градиент',r:1,w:5.5},
+  {id:'frame_steel',slot:'frame',n:'Рамка «Рыцарская сталь»',r:1,w:5.5},
+  {id:'frame_bronze',slot:'frame',n:'Рамка «Бронзовый щит»',r:1,w:5.5},
+  {id:'badge_sword',slot:'badge',n:'Значок «Меч Пепла»',ic:'⚔️',r:1,w:5},
+  {id:'badge_shield',slot:'badge',n:'Значок «Щит Стража»',ic:'🛡️',r:1,w:5},
 
-  {id:'cobalt_glow',slot:'nick',n:'Сапфировое свечение',r:2,w:7},
-  {id:'emerald_pulse',slot:'nick',n:'Изумрудное пламя',r:2,w:7},
-  {id:'frame_frost',slot:'frame',n:'Рамка «Морозный венец»',r:2,w:6},
-  {id:'badge_flame',slot:'badge',n:'Значок «Уголь Костра»',ic:'🔥',r:2,w:6},
+  /* Сверхредкий (8 шт., 26%) */
+  {id:'cobalt_glow',slot:'nick',n:'Сапфировое свечение',r:2,w:3.5},
+  {id:'emerald_pulse',slot:'nick',n:'Изумрудное пламя',r:2,w:3.5},
+  {id:'sunset_glow',slot:'nick',n:'Закатное свечение',r:2,w:3.5},
+  {id:'cyan_neon',slot:'nick',n:'Неоновый лёд',r:2,w:3.5},
+  {id:'frame_frost',slot:'frame',n:'Рамка «Морозный венец»',r:2,w:3},
+  {id:'frame_emerald',slot:'frame',n:'Рамка «Изумрудный круг»',r:2,w:3},
+  {id:'badge_flame',slot:'badge',n:'Значок «Уголь Костра»',ic:'🔥',r:2,w:3},
+  {id:'badge_bolt',slot:'badge',n:'Значок «Искра Молнии»',ic:'⚡',r:2,w:3},
 
-  {id:'amethyst_grad',slot:'nick',n:'Аметистовый градиент',r:3,w:4.5},
-  {id:'crimson_ember',slot:'nick',n:'Багровые угли',r:3,w:4.5},
-  {id:'frame_void',slot:'frame',n:'Рамка «Аура Бездны»',r:3,w:3.5},
-  {id:'badge_gem',slot:'badge',n:'Значок «Осколок Души»',ic:'💎',r:3,w:3.5},
+  /* Эпический (8 шт., 16%) */
+  {id:'amethyst_grad',slot:'nick',n:'Аметистовый градиент',r:3,w:2.2},
+  {id:'crimson_ember',slot:'nick',n:'Багровые угли',r:3,w:2.2},
+  {id:'sakura_grad',slot:'nick',n:'Градиент «Сакура»',r:3,w:2.2},
+  {id:'lightning_grad',slot:'nick',n:'Штормовой разряд',r:3,w:2.2},
+  {id:'frame_void',slot:'frame',n:'Рамка «Аура Бездны»',r:3,w:1.8},
+  {id:'frame_neon',slot:'frame',n:'Рамка «Кибер-неон»',r:3,w:1.8},
+  {id:'badge_gem',slot:'badge',n:'Значок «Осколок Души»',ic:'💎',r:3,w:1.8},
+  {id:'badge_star',slot:'badge',n:'Значок «Северная Звезда»',ic:'🌟',r:3,w:1.8},
 
-  {id:'gold_glow',slot:'nick',n:'Золотое свечение',r:4,w:3},
-  {id:'frame_fire',slot:'frame',n:'Огненная рамка',r:4,w:2.8},
-  {id:'badge_dragon',slot:'badge',n:'Значок «Печать Дракона»',ic:'🐉',r:4,w:2.7},
+  /* Мифический (6 шт., 9.5%) */
+  {id:'gold_glow',slot:'nick',n:'Золотое свечение',r:4,w:1.7},
+  {id:'blood_moon',slot:'nick',n:'Кровавая Луна',r:4,w:1.7},
+  {id:'frame_fire',slot:'frame',n:'Огненная рамка',r:4,w:1.6},
+  {id:'frame_crimson',slot:'frame',n:'Рамка «Багровый лорд»',r:4,w:1.5},
+  {id:'badge_dragon',slot:'badge',n:'Значок «Печать Дракона»',ic:'🐉',r:4,w:1.5},
+  {id:'badge_phoenix',slot:'badge',n:'Значок «Перо Феникса»',ic:'🦅',r:4,w:1.5},
 
-  {id:'solar_eclipse',slot:'nick',n:'Затмение Лотрика',r:5,w:1.2},
-  {id:'frame_sun',slot:'frame',n:'Рамка «Первое Пламя»',r:5,w:1.2},
-  {id:'badge_eclipse',slot:'badge',n:'Значок «Знак Затмения»',ic:'🌑',r:5,w:1.1}
+  /* Легендарный (6 шт., 4.5%) */
+  {id:'solar_eclipse',slot:'nick',n:'Затмение Лотрика',r:5,w:0.8},
+  {id:'rainbow_skull',slot:'nick',n:'Радужное свечение',r:5,w:0.8},
+  {id:'frame_sun',slot:'frame',n:'Рамка «Первое Пламя»',r:5,w:0.8},
+  {id:'frame_prism',slot:'frame',n:'Рамка «Призма Хаоса»',r:5,w:0.7},
+  {id:'badge_eclipse',slot:'badge',n:'Значок «Знак Затмения»',ic:'🌑',r:5,w:0.7},
+  {id:'badge_crown_dark',slot:'badge',n:'Значок «Тёмная Корона»',ic:'⚜️',r:5,w:0.7}
 ];
 const getCosmetic=id=>COSMETICS.find(c=>c.id===id)||null;
 
@@ -3225,7 +3319,6 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 function renderNick(nick,style='',badge='',champTitles=null){
   const safe=esc(nick);
   let prefix='';
-  if(style==='rainbow_skull')prefix+=`<span class="nick-skull-ic">${icon('skull',15)}</span>`;
   if(badge){
     const bObj=getCosmetic(badge);
     if(bObj&&bObj.ic)prefix+=`<span class="nick-badge-ic" title="${esc(bObj.n)}">${bObj.ic}</span>`;
@@ -3413,6 +3506,7 @@ function normalizeState(rawObj){
   s.stats.keyMinutes??=Math.floor(s.stats.min||0)%90;
   s.stats.studyKeys??=0;
   migrateTracker(s,rawObj);
+  if(s.profile.nickStyle==='rainbow_skull'&&!s.cosmetics.includes('rainbow_skull'))s.cosmetics.push('rainbow_skull');
   if(s.run.study?.phase==='doors')s.run.study.op=-1;
   return s;
 }
@@ -4706,7 +4800,11 @@ function hasClaimableQuests(){
 /* 1. CLEAN, UNCLUTTERED HOME / START SCREEN */
 function homeView(){
   const r=S.run.study;
-  const qs=getQuestsList();
+  const qs=getQuestsList().slice().sort((a,b)=>{
+    const aReady=a.cur>=a.target&&!S.quests.claimed[a.id]?1:0;
+    const bReady=b.cur>=b.target&&!S.quests.claimed[b.id]?1:0;
+    return bReady-aReady;
+  });
   const visibleQs=showAllQuestsHome?qs:qs.slice(0,3);
   const sBonus=getStreakBonusPctForDay(S.streak.cur||0);
 
@@ -5423,9 +5521,8 @@ function shopView(){
   <section class="card cut">
     <h2>🛒 Лавка Хранителя (Фиксированные цены за Ключи)</h2>
     <p class="mut">Кейс стоит 1 ключ. Выбранный предмет стоит от 2 ключей. Каждая покупка повышает его цену на 1 до местной полуночи.</p>
-    <button class="btn ye" data-a="buyGame" ${S.stats.keyBalance<5?'disabled':''}>🎮 Катка в запас · 5 🔑</button>
     <div class="shop-grid">
-      ${SHOP_ITEMS.filter(it=>it.id!=='bank_game').map(it=>{
+      ${SHOP_ITEMS.map(it=>{
         const cost=shopPrice(it);
         const owned=S.inv[it.id]||0;
         return `<div class="shop-item cut-sm" style="--rc:${it.col}">
@@ -5617,7 +5714,7 @@ function renderCosmeticSlotInline(slot,label,field){
     <span class="mut" style="font-size:13px;font-weight:600">${label}</span>
     <div class="cos-inline-row">
       <button type="button" class="cos-chip ${!curVal?'on':''}" style="--rc:var(--line-gold)" data-a="equipCosmetic" data-slot="${slot}" data-v="">Стандарт</button>
-      ${slot==='nick'&&curVal==='rainbow_skull'?`<button type="button" class="cos-chip on" style="--rc:#f5d061" data-a="equipCosmetic" data-slot="nick" data-v="rainbow_skull"><span class="nick-skull-ic">${icon('skull',13)}</span><span class="nick-rainbow">Радужный</span></button>`:''}
+      
       ${unlocked.map(c=>{
         const rar=COS_RARITIES[c.r];
         return `<button type="button" class="cos-chip ${curVal===c.id?'on':''}" style="--rc:${rar.col}" data-a="equipCosmetic" data-slot="${slot}" data-v="${c.id}">
@@ -5861,7 +5958,7 @@ function settingsView(){
     <p class="mut">Режим администратора активен: открыта настройка шансов дверей, досрочное завершение таймера и кастомный стиль ника.</p>
     <div class="row" style="margin:10px 0">
       <button class="btn ${S.profile.nickStyle==='rainbow_skull'?'ye':'gh'}" data-a="toggleFancyNick">
-        💀 Радужный градиент ника + череп: ${S.profile.nickStyle==='rainbow_skull'?'ВКЛ (сохраняется без админа)':'ВЫКЛ'}
+        🌈 Радужное свечение ника: ${S.profile.nickStyle==='rainbow_skull'?'ВКЛ (сохраняется без админа)':'ВЫКЛ'}
       </button>
     </div>
     <div class="cfg" style="margin-top:10px">
@@ -7233,6 +7330,8 @@ const A={
   sel:d=>{S.sel.study=+d.v;save();render();snd('tick')},
   toggleFancyNick:()=>{
     if(!S.isAdmin)return;
+    S.cosmetics=S.cosmetics||[];
+    if(!S.cosmetics.includes('rainbow_skull'))S.cosmetics.push('rainbow_skull');
     S.profile.nickStyle=S.profile.nickStyle==='rainbow_skull'?'':'rainbow_skull';
     snd('key');save();render();
   },
