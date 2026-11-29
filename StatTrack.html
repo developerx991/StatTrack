@@ -3301,6 +3301,13 @@ function save(){
     updateSyncButton();
   }
 }
+function saveNow(){
+  save();
+  if(!guestMode&&onlineProfile&&serverReady){
+    clearTimeout(saveTimer);
+    flushSave(false);
+  }
+}
 function profileError(message,status=0){
   const error=new Error(message);error.status=status;return error;
 }
@@ -3408,8 +3415,13 @@ function score(st){return (st?.stats?.min||0)+(st?.stats?.wk||0)*60+(st?.stats?.
 function isBlankProfile(st){return !st||(!st.setupDone&&score(st)===0&&!(st.logStudy?.length)&&!(st.logWork?.length)&&!(st.goals?.length));}
 function moreRecent(candidate,current){
   if(!candidate?.stats)return false;
+  if(candidate.wipedAt&&candidate.wipedAt>(current?.updatedAt||0))return true;
   if(isBlankProfile(current)&&!isBlankProfile(candidate))return true;
   if(!isBlankProfile(current)&&isBlankProfile(candidate))return false;
+  const cMin=candidate.stats?.min||0, curMin=current?.stats?.min||0;
+  const cWk=candidate.stats?.wk||0, curWk=current?.stats?.wk||0;
+  if(cMin<curMin||cWk<curWk)return false;
+  if(cMin>curMin||cWk>curWk)return true;
   if(candidate.updatedAt||current.updatedAt)return (candidate.updatedAt||0)>(current.updatedAt||0)||((candidate.updatedAt||0)===(current.updatedAt||0)&&score(candidate)>=score(current));
   return score(candidate)>=score(current);
 }
@@ -6051,6 +6063,7 @@ function archiveRun(r,label,amount){
   const entry={id:uid(),t:Date.now(),txt:label+' · '+hm(minutes),amt:amount,minutes,parts:[],blocks:r.blocks||[]};
   S.logStudy.unshift(entry);
   if(minutes){allocationId=entry.id;modalState='allocation';}
+  saveNow();
 }
 function modalShell(title,contents,closable=true){
   $('#modal-root').innerHTML=`<div class="modal-bg"><div class="modal cut" role="dialog" aria-modal="true" aria-labelledby="extra-title">
@@ -6418,6 +6431,7 @@ const A={
     const w={id:uid(),t:dayObj.ts,kind:sport.id,txt:sport.n,amt:earned};
     prepareWorkout(w);S.logWork.unshift(w);
     S.logWork.sort((a,b)=>(b.t||0)-(a.t||0));
+    saveNow();
     A.openGymForWorkout({v:w.id});
   },
   openGymForWorkout:d=>{
@@ -6541,12 +6555,10 @@ const A={
   },
 
   tab:d=>{
-
     historyLimit=40;S.tab=d.v;
     if(d.v==='rating'&&!lbData.items.length&&!lbData.loading)loadLeaderboard();
     modalState=null;
     profDrawerOpen=false;
-    save();
     render();
     snd('tick');
     window.scrollTo({top:0,behavior:'smooth'});
@@ -6566,7 +6578,7 @@ const A={
     snd('tick');
     render();
   },
-  histTab:d=>{historyLimit=40;S.histTab=d.v;save();render();snd('tick')},
+  histTab:d=>{historyLimit=40;S.histTab=d.v;render();snd('tick')},
   mute:()=>{S.mute=!S.mute;save();render();snd('tick')},
   sel:d=>{S.sel.study=+d.v;save();render();snd('tick')},
   toggleFancyNick:()=>{
@@ -7040,7 +7052,7 @@ const A={
     snd('done');save();render();
   },
   wipeAsk:()=>{modalState='wipe';snd('tick');renderModal()},
-  wipeConfirm:()=>{allowEmptyPush=true;S=normalizeState(null);tourStep=0;modalState=null;save();render();drawGrid()}
+  wipeConfirm:()=>{allowEmptyPush=true;S=normalizeState(null);S.wipedAt=Date.now();tourStep=0;modalState=null;saveNow();render();drawGrid()}
 };
 
 $('#import-file-inp')?.addEventListener('change',e=>{
