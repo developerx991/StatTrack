@@ -1874,27 +1874,6 @@ details.card>summary{cursor:pointer;font-weight:700}#goal-archive .goal-card{mar
 .cal-cell.hm-grn { background: #267a45; border-color: #52c27a; color: #e8ffef; }
 .cal-cell.is-today { box-shadow: inset 0 0 0 1.5px var(--ink-strong); }
 
-/* Disguised Admin Crown at bottom of settings */
-.admin-secret-wrap {
-  display: flex;
-  justify-content: center;
-  padding: 18px 0 4px;
-}
-.admin-crown-btn {
-  background: transparent;
-  border: 0;
-  color: var(--mut);
-  opacity: 0.22;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.25s ease, color 0.25s ease;
-}
-.admin-crown-btn:hover { opacity: 0.55; }
-.admin-crown-btn.active { opacity: 0.9; color: var(--cy); }
 
 /* === V6: MUSCLE GROUP QUICK-ADD (+) === */
 .pick-row {
@@ -3093,6 +3072,57 @@ button.habit-dot:disabled {
   box-shadow: 0 0 0 2px #38bdf8, 0 0 20px rgba(192, 132, 252, 0.92) !important;
   animation: framePulseSun 2s ease-in-out infinite;
 }
+
+/* === V20: RULES MODAL, LEGAL LINK, ADMIN STATUS BADGE === */
+.legal-note {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--mut);
+  line-height: 1.45;
+}
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--cy);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-btn:hover { filter: brightness(1.15); }
+.rules-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: grid;
+  gap: 8px;
+}
+.rules-list li {
+  padding: 9px 11px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cy);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.rules-list li b {
+  color: var(--ink-strong);
+  font-family: 'Inter', sans-serif;
+}
+.admin-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 700 11.5px 'Inter', sans-serif;
+  color: #f5d061;
+  background: rgba(245, 208, 97, 0.14);
+  border: 1px solid rgba(245, 208, 97, 0.45);
+}
 </style>
 </head>
 <body>
@@ -3523,6 +3553,7 @@ let showAllQuestsHome=false;
 let caseSpinning=false, cosSpinning=false, craftSel=[];
 
 const BACKEND_URL='https://stattrack-backend.onrender.com';
+const SUPPORT_URL=''; // <-- вставь ссылку на Telegram-чат/аккаунт поддержки, например 'https://t.me/your_support'
 function getVisitorId(){
   const vk='stattrack_visitor_id';
   try{
@@ -3631,8 +3662,9 @@ let accountCopy=!guestMode&&onlineProfile?readLocalProfile(accountKey):null;
 let hasScopedCopy=Boolean(accountCopy);
 let S=guestMode?guestProfile():(accountCopy||normalizeState(null));
 accountCopy=null;
+if(guestMode)S.isAdmin=false;
 S.tab='home';
-let cloudLoaded=guestMode,serverReady=false,loading=false,flushing=false,pulling=false;
+let cloudLoaded=guestMode,serverReady=false,serverIsAdmin=false,loading=false,flushing=false,pulling=false;
 let syncError='',saveTimer=null,backupTimer=null,retryTimer=null,loadGeneration=0,activeLoad=null;
 let lastServerSync=0,lastTgSync=0,lastPullAt=0,allowEmptyPush=false;
 
@@ -3673,7 +3705,7 @@ function changeMode(guest){
   hasScopedCopy=!guest&&Boolean(local);S=local||normalizeState(null);
   S.tab='home';modalState=null;profDrawerOpen=false;goalEditorId=null;taskEditorId=null;allocationId=null;
   selectedGroup='';selectedExercise='';
-  cloudLoaded=guest;serverReady=false;syncError='';lastServerSync=0;lastTgSync=0;setSyncMessage('');
+  cloudLoaded=guest;serverReady=false;serverIsAdmin=false;if(guest)S.isAdmin=false;syncError='';lastServerSync=0;lastTgSync=0;setSyncMessage('');
   syncCalendarState();render();
   if(!guest)loadCloudProfile();
 }
@@ -3754,6 +3786,7 @@ async function backend(path,payload,opts={}){
     }
     if(path!=='load'||response.status===204)return null;
     const data=await response.json().catch(()=>{throw profileError('format');});
+    if(data&&typeof data==='object'&&typeof data.isAdmin==='boolean')serverIsAdmin=data.isAdmin;
     return savedState(data);
   }finally{
     if(timeout)clearTimeout(timeout);
@@ -3899,7 +3932,7 @@ async function loadCloudProfile(isAutoRetry=false){
       const tab=S.tab||'home';
       S=normalizeState(server);S.tab=cloudLoaded?tab:'home';replaced=true;
     }
-    serverReady=true;lastServerSync=Date.now();syncError='';setSyncMessage('');
+    serverReady=true;S.isAdmin=Boolean(serverIsAdmin);lastServerSync=Date.now();syncError='';setSyncMessage('');
     
     if(!cloudLoaded)S.tab='home';
     cloudLoaded=true;syncCalendarState();
@@ -3953,7 +3986,7 @@ async function syncNow(silent=false){
     if(result.error){
       if(!silent){syncError=loadProblem(result.error);setSyncMessage(syncError);}
     }else{
-      lastServerSync=Date.now();syncError='';setSyncMessage('');
+      lastServerSync=Date.now();S.isAdmin=Boolean(serverIsAdmin);syncError='';setSyncMessage('');
     }
     if(best&&best.updatedAt!==S.updatedAt){
       const tab=S.tab;
@@ -5942,18 +5975,27 @@ function settingsView(){
 
   <section class="card cut" style="border-color:var(--gr)">
     <h2>💾 Сохранность данных</h2>
-    <p class="mut">Сохрани файл прогресса на устройство или восстанови его из резервной копии.</p>
+    <p class="mut">${onlineProfile&&!guestMode?'Отправь резервную копию профиля файлом прямо в чат с ботом или загрузи копию из файла.':'Сохрани файл прогресса на устройство или восстанови его из резервной копии.'}</p>
     <div class="row">
-      <button class="btn cy" data-a="exportData">⬇️ Скачать резервную копию (.json)</button>
+      <button class="btn cy" data-a="exportData">${onlineProfile&&!guestMode?'📤 Отправить резервную копию (.json) в чат':'⬇️ Скачать резервную копию (.json)'}</button>
       <button class="btn gh" data-a="importDataAsk">⬆️ Загрузить копию из файла</button>
       <button class="btn gh" style="color:var(--red)" data-a="wipeAsk">Сбросить все данные</button>
+    </div>
+  </section>
+
+  <section class="card cut">
+    <h2>💬 Поддержка и правила</h2>
+    <p class="mut">Нашли ошибку, есть идея для улучшения или хотите ознакомиться с правилами сервиса?</p>
+    <div class="row">
+      <button class="btn cy" data-a="openSupport">💬 Сообщить о баге / Предложить идею</button>
+      <button class="btn gh" data-a="showModal" data-v="rulesDoc">📜 Правила и приватность</button>
     </div>
   </section>
 
   ${S.isAdmin?`<section class="card cut" style="border-color:var(--ye)">
     <div class="hud">
       <h2>👑 Панель администратора: Шансы 10 дверей</h2>
-      <button class="btn gh" data-a="adminLogout">Выйти из админа</button>
+      <span class="admin-badge-pill">👑 Режим администратора активен</span>
     </div>
     <p class="mut">Режим администратора активен: открыта настройка шансов дверей, досрочное завершение таймера и кастомный стиль ника.</p>
     <div class="row" style="margin:10px 0">
@@ -5994,9 +6036,7 @@ function settingsView(){
     </div>
   </section>`:''}
 
-  <div class="admin-secret-wrap">
-    <button class="admin-crown-btn ${S.isAdmin?'active':''}" data-a="showModal" data-v="admin" aria-label="Администратор">${icon('crown',18)}</button>
-  </div>`;
+`;
 }
 
 /* MODAL RENDER (INCLUDING 30-DAY STREAK PROGRESSION WINDOW) */
@@ -6850,6 +6890,18 @@ function renderExtraModal(){
     </div>`,false);
     return true;
   }
+  if(modalState==='rulesDoc'){
+    modalShell('📜 Правила и приватность',`<ul class="rules-list">
+      <li><b>1. Данные:</b> хранятся Telegram ID, ник и статистика прогресса для синхронизации и рейтинга; удалить все данные можно в любой момент в Настройках.</li>
+      <li><b>2. Виртуальный «Банк»:</b> рубли, выплаты, ключи и кейсы внутри StatTrack — это игровые очки самомотивации, они не являются реальными деньгами или финансовой услугой.</li>
+      <li><b>3. Спорт и разминки:</b> пользователь выполняет тренировки добровольно и самостоятельно оценивает своё состояние здоровья.</li>
+      <li><b>4. Рейтинг:</b> запрещены оскорбительные ники и искусственная накрутка; администратор вправе скрыть нарушителя из топа.</li>
+    </ul>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn cy" data-a="closeModal">Понятно</button>
+    </div>`);
+    return true;
+  }
   if(!S.setupDone){
     const tgName=tg?.initDataUnsafe?.user?.first_name||'';
     const setupNick=(S.profile.nick&&S.profile.nick!=='Негорящий')?S.profile.nick:tgName;
@@ -6858,7 +6910,11 @@ function renderExtraModal(){
       <label class="entry-field entry-primary" for="setup-nick">Имя в рейтинге
         <input type="text" id="setup-nick" maxlength="24" value="${esc(setupNick)}" placeholder="Введите имя" autocomplete="nickname">
       </label>
-      <div class="entry-actions"><p class="form-msg" role="status"></p><button class="btn cy" data-a="nextSetup">Войти</button></div>
+      <div class="entry-actions">
+        <p class="form-msg" role="status"></p>
+        <button class="btn cy" data-a="nextSetup">Войти</button>
+        <p class="legal-note">Продолжая, вы соглашаетесь с <button type="button" class="link-btn" data-a="showModal" data-v="rulesDoc">правилами сервиса</button></p>
+      </div>
       ${guestMode&&onlineProfile?'<button class="btn gh" data-a="accountLogin">Вернуться к входу через Telegram</button>':''}
     </div>`,false);return true;
   }
@@ -6918,20 +6974,6 @@ function renderExtraModal(){
     return true;
   }
   if(modalState==='habit'){modalShell(habitEditorId?'Настроить привычку':'Новая привычка',habitForm(S.habits.find(h=>h.id===habitEditorId)));return true;}
-  if(modalState==='admin'){
-    modalShell('Режим администратора',S.isAdmin?`<div class="entry-form">
-      <p class="mut">Режим администратора уже включён.</p>
-      <button class="btn gh" data-a="adminLogout">Выключить режим администратора</button>
-    </div>`:`<div class="entry-form">
-      <label class="entry-field entry-primary" for="admin-code">Код доступа
-        <input type="password" id="admin-code" inputmode="numeric" maxlength="12" placeholder="••••">
-      </label>
-      <div class="entry-actions"><p class="form-msg" role="status"></p>
-        <button class="btn cy" data-a="adminUnlock">Активировать</button>
-      </div>
-    </div>`);
-    return true;
-  }
   if(modalState==='dayDetail'&&dayDetailKey){modalShell('Активность за день',dayDetailContent(dayDetailKey));return true;}
   if(modalState==='sync'){
     const isOk=!guestMode&&onlineProfile&&!syncError;
@@ -6966,15 +7008,13 @@ function renderExtraModal(){
 
 /* ACTIONS */
 const A={
-  showModal:d=>{modalState=d.v;renderModal();},
+  showModal:d=>{
+    const sn=$('#setup-nick');
+    if(sn&&sn.value.trim())S.profile.nick=sn.value.trim();
+    modalState=d.v;renderModal();
+  },
   setHeatmapMode:d=>{S.heatmapMode=d.v==='habits'?'habits':'activity';save();render();snd('tick');},
   calMonth:d=>{calOffset=Math.min(0,calOffset+Number(d.v));render();snd('tick');},
-  adminUnlock:()=>{
-    const code=($('#admin-code')?.value||'').trim();
-    if(code!=='1984'){$('.form-msg').textContent='Неверный код.';return;}
-    S.isAdmin=true;modalState=null;snd('key');save();render();
-  },
-  adminLogout:()=>{S.isAdmin=false;if(lbData.sort==='streak'||lbData.sort==='visits')lbData.sort='study';modalState=null;snd('tick');save();render();},
   refreshLeaderboard:()=>{lbLimit=10;snd('tick');loadLeaderboard();},
   setLbSort:d=>{lbData.sort=d.v;lbLimit=10;snd('tick');render();},
   setLbPeriod:d=>{lbData.period=['all','week','prev'].includes(d.v)?d.v:'all';lbLimit=10;snd('tick');render();},
@@ -7811,14 +7851,65 @@ const A={
     save();render();
   },
 
-  /* DATA EXPORT / IMPORT */
-  exportData:()=>{
-    const dataStr='data:text/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(S,null,2));
-    const a=document.createElement('a');
-    a.href=dataStr;
-    a.download=`stattrack_backup_${toDayKey()}.json`;
-    a.click();
-    snd('done');
+  /* DATA EXPORT / IMPORT & SUPPORT */
+  exportData:async()=>{
+    const jsonText=JSON.stringify(S,null,2);
+    const notify=msg=>{if(tg?.showAlert)tg.showAlert(msg);else alert(msg);};
+    if(onlineProfile&&tg?.initData){
+      try{
+        const res=await fetch(BACKEND_URL+'/api/export-to-chat',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({initData:tg.initData,user_id:tg.initDataUnsafe.user.id,state:S})
+        });
+        const data=await res.json().catch(()=>null);
+        if(res.ok&&data?.ok){
+          snd('done');
+          notify('Резервная копия отправлена в чат с ботом');
+          return;
+        }
+        throw new Error(data?.error||('HTTP '+res.status));
+      }catch(err){
+        try{
+          await navigator.clipboard.writeText(jsonText);
+          notify('Не удалось отправить файл в чат ('+(err.message||'ошибка сети')+'). Копия JSON скопирована в буфер обмена.');
+        }catch{
+          notify('Не удалось отправить резервную копию в чат: '+(err.message||'нет связи с сервером'));
+        }
+        return;
+      }
+    }
+    try{
+      const blob=new Blob([jsonText],{type:'application/json;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;
+      a.download=`stattrack-profile-${toDayKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+      snd('done');
+    }catch{
+      try{
+        await navigator.clipboard.writeText(jsonText);
+        snd('done');
+        notify('Резервная копия JSON скопирована в буфер обмена.');
+      }catch{
+        notify('Не удалось скачать резервную копию.');
+      }
+    }
+  },
+  openSupport:()=>{
+    if(!SUPPORT_URL){
+      const msg='Контакт поддержки пока не указан. Задай SUPPORT_URL в файле StatTrack.html.';
+      if(tg?.showAlert)tg.showAlert(msg);else alert(msg);
+      return;
+    }
+    snd('tick');
+    if(tg?.openTelegramLink&&/^https?:\/\/t\.me\//i.test(SUPPORT_URL))tg.openTelegramLink(SUPPORT_URL);
+    else if(tg?.openLink)tg.openLink(SUPPORT_URL);
+    else window.open(SUPPORT_URL,'_blank');
   },
   importDataAsk:()=>{
     $('#import-file-inp')?.click();
@@ -7831,7 +7922,7 @@ const A={
     snd('done');save();render();
   },
   wipeAsk:()=>{modalState='wipe';snd('tick');renderModal()},
-  wipeConfirm:()=>{allowEmptyPush=true;S=normalizeState(null);S.wipedAt=Date.now();tourStep=0;modalState=null;saveNow();render();drawGrid()}
+  wipeConfirm:()=>{allowEmptyPush=true;S=normalizeState(null);S.isAdmin=Boolean(serverIsAdmin&&!guestMode);S.wipedAt=Date.now();tourStep=0;modalState=null;saveNow();render();drawGrid()}
 };
 
 $('#import-file-inp')?.addEventListener('change',e=>{
